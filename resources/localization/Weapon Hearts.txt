@@ -1,0 +1,106 @@
+lang: en
+menu.title.Censer: INCENSES
+menu.title.Rapier: HILTS
+menu.title.Rosary Blade: ROSARIES
+menu.title.Mea Culpa: HEARTS
+menu.title.Whip: CHAINS
+menu.equipped: EQUIPPED
+
+COR01.name: Heart of Oils
+COR01.desc: Increases sword damage by 30%.\n<color=#e91a23>You take double damage</color>.
+COR02.name: Smoking Heart of Incense
+COR02.desc: Increases Prayer damage by 100% and adds 5 seconds to time-based Prayers.\n<color=#e91a23>Prayers cost twice as much</color>.
+COR03.name: Brilliant Heart of Dawn
+COR03.desc: Keeps the dodge speed while you keep moving afterwards.\n<color=#e91a23>You take double damage</color>.
+
+
+# Objetos de prueba
+INC01.name: Test incense 1
+INC01.desc: Test description of incense number 1.\nIts effect will go here.
+INC02.name: Test incense 2
+INC02.desc: Test description of incense number 2.\nIts effect will go here.
+INC03.name: Test incense 3
+INC03.desc: Test description of incense number 3.\nIts effect will go here.
+INC04.name: Test incense 4
+INC04.desc: Test description of incense number 4.\nIts effect will go here.
+INC05.name: Test incense 5
+INC05.desc: Test description of incense number 5.\nIts effect will go here.
+EMP01.name: Test hilt 1
+EMP01.desc: Test description of hilt number 1.\nIts effect will go here.
+EMP02.name: Test hilt 2
+EMP02.desc: Test description of hilt number 2.\nIts effect will go here.
+EMP03.name: Test hilt 3
+EMP03.desc: Test description of hilt number 3.\nIts effect will go here.
+EMP04.name: Test hilt 4
+EMP04.desc: Test description of hilt number 4.\nIts effect will go here.
+ROS01.name: Test rosary 1
+ROS01.desc: Test description of rosary number 1.\nIts effect will go here.
+ROS02.name: Test rosary 2
+ROS02.desc: Test description of rosary number 2.\nIts effect will go here.
+ROS03.name: Test rosary 3
+ROS03.desc: Test description of rosary number 3.\nIts effect will go here.
+ROS04.name: Test rosary 4
+ROS04.desc: Test description of rosary number 4.\nIts effect will go here.
+ROS05.name: Test rosary 5
+ROS05.desc: Test description of rosary number 5.\nIts effect will go here.
+ROS06.name: Test rosary 6
+ROS06.desc: Test description of rosary number 6.\nIts effect will go here.
+CAD01.name: Test chain 1
+CAD01.desc: Test description of chain number 1.\nIts effect will go here.
+CAD02.name: Test chain 2
+CAD02.desc: Test description of chain number 2.\nIts effect will go here.
+CAD03.name: Test chain 3
+CAD03.desc: Test description of chain number 3.\nIts effect will go here.
+
+lang: es
+menu.title.Censer: INCIENSOS
+menu.title.Rapier: EMPUÑADURAS
+menu.title.Rosary Blade: ROSARIOS
+menu.title.Mea Culpa: CORAZONES
+menu.title.Whip: CADENAS
+menu.equipped: EQUIPADO
+
+COR01.name: Corazón de los Óleos
+COR01.desc: Aumenta en un 30% el daño de la espada.\n<color=#e91a23>Recibes el doble de daño</color>.
+COR02.name: Humeante Corazón de Incienso
+COR02.desc: Aumenta en un 100% el daño de los Rezos y añade 5 segundos a los Rezos basados en tiempo.\n<color=#e91a23>Duplica el coste de los Rezos</color>.
+COR03.name: Brillante Corazón del Alba
+COR03.desc: Aumenta la velocidad después de la esquiva.\n<color=#e91a23>Recibes el doble de daño</color>.
+
+# Objetos de prueba
+INC01.name: Incienso de prueba 1
+INC01.desc: Descripción de prueba del incienso número 1.\nAquí irá su efecto.
+INC02.name: Incienso de prueba 2
+INC02.desc: Descripción de prueba del incienso número 2.\nAquí irá su efecto.
+INC03.name: Incienso de prueba 3
+INC03.desc: Descripción de prueba del incienso número 3.\nAquí irá su efecto.
+INC04.name: Incienso de prueba 4
+INC04.desc: Descripción de prueba del incienso número 4.\nAquí irá su efecto.
+INC05.name: Incienso de prueba 5
+INC05.desc: Descripción de prueba del incienso número 5.\nAquí irá su efecto.
+EMP01.name: Empuñadura de prueba 1
+EMP01.desc: Descripción de prueba del empuñadura número 1.\nAquí irá su efecto.
+EMP02.name: Empuñadura de prueba 2
+EMP02.desc: Descripción de prueba del empuñadura número 2.\nAquí irá su efecto.
+EMP03.name: Empuñadura de prueba 3
+EMP03.desc: Descripción de prueba del empuñadura número 3.\nAquí irá su efecto.
+EMP04.name: Empuñadura de prueba 4
+EMP04.desc: Descripción de prueba del empuñadura número 4.\nAquí irá su efecto.
+ROS01.name: Rosario de prueba 1
+ROS01.desc: Descripción de prueba del rosario número 1.\nAquí irá su efecto.
+ROS02.name: Rosario de prueba 2
+ROS02.desc: Descripción de prueba del rosario número 2.\nAquí irá su efecto.
+ROS03.name: Rosario de prueba 3
+ROS03.desc: Descripción de prueba del rosario número 3.\nAquí irá su efecto.
+ROS04.name: Rosario de prueba 4
+ROS04.desc: Descripción de prueba del rosario número 4.\nAquí irá su efecto.
+ROS05.name: Rosario de prueba 5
+ROS05.desc: Descripción de prueba del rosario número 5.\nAquí irá su efecto.
+ROS06.name: Rosario de prueba 6
+ROS06.desc: Descripción de prueba del rosario número 6.\nAquí irá su efecto.
+CAD01.name: Cadena de prueba 1
+CAD01.desc: Descripción de prueba del cadena número 1.\nAquí irá su efecto.
+CAD02.name: Cadena de prueba 2
+CAD02.desc: Descripción de prueba del cadena número 2.\nAquí irá su efecto.
+CAD03.name: Cadena de prueba 3
+CAD03.desc: Descripción de prueba del cadena número 3.\nAquí irá su efecto.

@@ -63,8 +63,9 @@ internal static class DashMomentum
         // Termino un dash (en el suelo o en el aire): caminar a la velocidad del dash
         if (_wasDashing && !groundDashing)
             StartBoost(_dash.dashSpeed);
+        // El dash aereo da la misma velocidad extra que el de suelo
         if (_wasAirDashing && !airDashing && _airDash != null)
-            StartBoost(_airDash.dashSpeed);
+            StartBoost(_dash.dashSpeed);
         _wasDashing = groundDashing;
         _wasAirDashing = airDashing;
 

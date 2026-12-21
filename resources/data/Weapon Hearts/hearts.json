@@ -1,0 +1,84 @@
+{
+  "Veredicto": [
+    {
+      "Id": "INC01"
+    },
+    {
+      "Id": "INC02"
+    },
+    {
+      "Id": "INC03"
+    },
+    {
+      "Id": "INC04"
+    },
+    {
+      "Id": "INC05"
+    }
+  ],
+  "Sarmiento y Centella": [
+    {
+      "Id": "EMP01"
+    },
+    {
+      "Id": "EMP02"
+    },
+    {
+      "Id": "EMP03"
+    },
+    {
+      "Id": "EMP04"
+    }
+  ],
+  "Ruego al Alba": [
+    {
+      "Id": "ROS01"
+    },
+    {
+      "Id": "ROS02"
+    },
+    {
+      "Id": "ROS03"
+    },
+    {
+      "Id": "ROS04"
+    },
+    {
+      "Id": "ROS05"
+    },
+    {
+      "Id": "ROS06"
+    }
+  ],
+  "Mea Culpa": [
+    {
+      "Id": "COR01",
+      "Fps": 7,
+      "FrameWidth": 140,
+      "FrameHeight": 110
+    },
+    {
+      "Id": "COR02",
+      "Fps": 9,
+      "FrameWidth": 51,
+      "FrameHeight": 54
+    },
+    {
+      "Id": "COR03",
+      "Fps": 9,
+      "FrameWidth": 51,
+      "FrameHeight": 60
+    }
+  ],
+  "Embrujo": [
+    {
+      "Id": "CAD01"
+    },
+    {
+      "Id": "CAD02"
+    },
+    {
+      "Id": "CAD03"
+    }
+  ]
+}

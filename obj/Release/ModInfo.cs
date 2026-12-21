@@ -1,1 +1,0 @@
-namespace BlasII.WeaponHearts { internal static class ModInfo { public const string MOD_ID = "BlasII.WeaponHearts"; public const string MOD_NAME = "Weapon Hearts"; public const string MOD_AUTHOR = "Arere800"; public const string MOD_VERSION = "0.1.0"; } }
