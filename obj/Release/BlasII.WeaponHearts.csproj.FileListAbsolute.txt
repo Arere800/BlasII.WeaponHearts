@@ -1,0 +1,14 @@
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\bin\Release\BlasII.WeaponHearts.deps.json
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\bin\Release\WeaponHearts.dll
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\bin\Release\WeaponHearts.pdb
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.WeaponHearts.csproj.AssemblyReference.cache
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\ModInfo.cs
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.WeaponHearts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.WeaponHearts.AssemblyInfoInputs.cache
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.WeaponHearts.AssemblyInfo.cs
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.WeaponHearts.csproj.CoreCompileInputs.cache
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\WeaponHearts.dll
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\refint\WeaponHearts.dll
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\WeaponHearts.pdb
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\ref\WeaponHearts.dll
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.W.FB14D387.Up2Date

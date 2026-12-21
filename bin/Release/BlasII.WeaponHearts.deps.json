@@ -1,0 +1,949 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "BlasII.WeaponHearts/0.1.0": {
+        "dependencies": {
+          "BlasII.GameLibs": "3.0.0",
+          "BlasII.ModdingAPI": "2.1.0"
+        },
+        "runtime": {
+          "BlasII.WeaponHearts.dll": {}
+        }
+      },
+      "BlasII.GameLibs/3.0.0": {
+        "runtime": {
+          "lib/net6.0/Assembly-CSharp-firstpass.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Assembly-CSharp-firstpass.dll"
+          },
+          "lib/net6.0/Assembly-CSharp.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Assembly-CSharp.dll"
+          },
+          "lib/net6.0/Il2CppAssemblyDefinitition.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppAssemblyDefinitition.dll"
+          },
+          "lib/net6.0/Il2CppBacktrace.Unity.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppBacktrace.Unity.dll"
+          },
+          "lib/net6.0/Il2CppCinemachine.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppCinemachine.dll"
+          },
+          "lib/net6.0/Il2CppConditionalExpression.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppConditionalExpression.dll"
+          },
+          "lib/net6.0/Il2CppDOTween.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppDOTween.dll"
+          },
+          "lib/net6.0/Il2CppDemigiant.DOTween.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppDemigiant.DOTween.dll"
+          },
+          "lib/net6.0/Il2CppEpic.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppEpic.dll"
+          },
+          "lib/net6.0/Il2CppFMODUnity.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppFMODUnity.dll"
+          },
+          "lib/net6.0/Il2CppFMODUnityResonance.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppFMODUnityResonance.dll"
+          },
+          "lib/net6.0/Il2CppFullSerializer.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppFullSerializer.dll"
+          },
+          "lib/net6.0/Il2CppGalaxyCSharp.dll": {
+            "assemblyVersion": "3.133.7.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppGalaxyCSharp.dll"
+          },
+          "lib/net6.0/Il2CppHutonggames.Playmaker.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppHutonggames.Playmaker.dll"
+          },
+          "lib/net6.0/Il2CppI2Localization.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppI2Localization.dll"
+          },
+          "lib/net6.0/Il2CppLudiq.Chronos.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppLudiq.Chronos.dll"
+          },
+          "lib/net6.0/Il2CppMalee.ReorderableList.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppMalee.ReorderableList.dll"
+          },
+          "lib/net6.0/Il2CppMiniJSON.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppMiniJSON.dll"
+          },
+          "lib/net6.0/Il2CppMono.Security.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppMono.Security.dll"
+          },
+          "lib/net6.0/Il2CppNewAssembly.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppNewAssembly.dll"
+          },
+          "lib/net6.0/Il2CppPlayMaker.dll": {
+            "assemblyVersion": "1.6.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppPlayMaker.dll"
+          },
+          "lib/net6.0/Il2CppPowerTools.PowerSprite.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppPowerTools.PowerSprite.dll"
+          },
+          "lib/net6.0/Il2CppQFSW.QC.Extras.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppQFSW.QC.Extras.dll"
+          },
+          "lib/net6.0/Il2CppQFSW.QC.Grammar.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppQFSW.QC.Grammar.dll"
+          },
+          "lib/net6.0/Il2CppQFSW.QC.Parsers.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppQFSW.QC.Parsers.dll"
+          },
+          "lib/net6.0/Il2CppQFSW.QC.Serializers.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppQFSW.QC.Serializers.dll"
+          },
+          "lib/net6.0/Il2CppQFSW.QC.UI.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppQFSW.QC.UI.dll"
+          },
+          "lib/net6.0/Il2CppQFSW.QC.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppQFSW.QC.dll"
+          },
+          "lib/net6.0/Il2CppRewired.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppRewired.dll"
+          },
+          "lib/net6.0/Il2CppRewired_Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppRewired_Core.dll"
+          },
+          "lib/net6.0/Il2CppRewired_Windows.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppRewired_Windows.dll"
+          },
+          "lib/net6.0/Il2CppRewired_Windows_Functions.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppRewired_Windows_Functions.dll"
+          },
+          "lib/net6.0/Il2CppSystem.Configuration.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppSystem.Configuration.dll"
+          },
+          "lib/net6.0/Il2CppSystem.Core.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppSystem.Core.dll"
+          },
+          "lib/net6.0/Il2CppSystem.Numerics.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppSystem.Numerics.dll"
+          },
+          "lib/net6.0/Il2CppSystem.Xml.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppSystem.Xml.dll"
+          },
+          "lib/net6.0/Il2CppSystem.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppSystem.dll"
+          },
+          "lib/net6.0/Il2CppT17.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppT17.dll"
+          },
+          "lib/net6.0/Il2CppTGK.Framework.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTGK.Framework.dll"
+          },
+          "lib/net6.0/Il2CppTGK.Game.Playmaker.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTGK.Game.Playmaker.dll"
+          },
+          "lib/net6.0/Il2CppTGK.Game.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTGK.Game.dll"
+          },
+          "lib/net6.0/Il2CppTGK.Test.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTGK.Test.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Common.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Common.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Containers.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Containers.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Input.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Input.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.Achievements.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.Achievements.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.EngagementService.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.EngagementService.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.Entitlements.Steam.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.Entitlements.Steam.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.Entitlements.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.Entitlements.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.OnScreenKeyboard.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.OnScreenKeyboard.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.RichPresence.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.RichPresence.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.SaveGame.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.SaveGame.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.User.Steam.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.User.Steam.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.User.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.User.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.UserService.Steam.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.UserService.Steam.dll"
+          },
+          "lib/net6.0/Il2CppTeam17.Platform.UserService.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2CppTeam17.Platform.UserService.dll"
+          },
+          "lib/net6.0/Il2Cpp__Generated.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cpp__Generated.dll"
+          },
+          "lib/net6.0/Il2Cppclipper_library.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cppclipper_library.dll"
+          },
+          "lib/net6.0/Il2Cppcom.fluid.adnc-utilities.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cppcom.fluid.adnc-utilities.dll"
+          },
+          "lib/net6.0/Il2Cppcom.fluid.simple-singleton.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cppcom.fluid.simple-singleton.dll"
+          },
+          "lib/net6.0/Il2Cppcom.fluid.unity-animator-helpers.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cppcom.fluid.unity-animator-helpers.dll"
+          },
+          "lib/net6.0/Il2Cppcom.rlabrecque.steamworks.net.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cppcom.rlabrecque.steamworks.net.dll"
+          },
+          "lib/net6.0/Il2Cppmcs.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cppmcs.dll"
+          },
+          "lib/net6.0/Il2Cppmscorlib.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Il2Cppmscorlib.dll"
+          },
+          "lib/net6.0/Unity.2D.Common.Runtime.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.2D.Common.Runtime.dll"
+          },
+          "lib/net6.0/Unity.2D.PixelPerfect.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.2D.PixelPerfect.dll"
+          },
+          "lib/net6.0/Unity.2D.SpriteShape.Runtime.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.2D.SpriteShape.Runtime.dll"
+          },
+          "lib/net6.0/Unity.Addressables.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.Addressables.dll"
+          },
+          "lib/net6.0/Unity.Burst.Unsafe.dll": {
+            "assemblyVersion": "4.0.5.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.Burst.Unsafe.dll"
+          },
+          "lib/net6.0/Unity.Burst.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.Burst.dll"
+          },
+          "lib/net6.0/Unity.Mathematics.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.Mathematics.dll"
+          },
+          "lib/net6.0/Unity.ResourceManager.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.ResourceManager.dll"
+          },
+          "lib/net6.0/Unity.TextMeshPro.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.TextMeshPro.dll"
+          },
+          "lib/net6.0/Unity.Timeline.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "Unity.Timeline.dll"
+          },
+          "lib/net6.0/UnityEngine.AIModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.AIModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ARModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ARModule.dll"
+          },
+          "lib/net6.0/UnityEngine.AccessibilityModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.AccessibilityModule.dll"
+          },
+          "lib/net6.0/UnityEngine.AndroidJNIModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.AndroidJNIModule.dll"
+          },
+          "lib/net6.0/UnityEngine.AnimationModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.AnimationModule.dll"
+          },
+          "lib/net6.0/UnityEngine.AssetBundleModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.AssetBundleModule.dll"
+          },
+          "lib/net6.0/UnityEngine.AudioModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.AudioModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ClothModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ClothModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ClusterInputModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ClusterInputModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ClusterRendererModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ClusterRendererModule.dll"
+          },
+          "lib/net6.0/UnityEngine.CoreModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.CoreModule.dll"
+          },
+          "lib/net6.0/UnityEngine.CrashReportingModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.CrashReportingModule.dll"
+          },
+          "lib/net6.0/UnityEngine.DSPGraphModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.DSPGraphModule.dll"
+          },
+          "lib/net6.0/UnityEngine.DirectorModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.DirectorModule.dll"
+          },
+          "lib/net6.0/UnityEngine.GIModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.GIModule.dll"
+          },
+          "lib/net6.0/UnityEngine.GameCenterModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.GameCenterModule.dll"
+          },
+          "lib/net6.0/UnityEngine.GridModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.GridModule.dll"
+          },
+          "lib/net6.0/UnityEngine.HotReloadModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.HotReloadModule.dll"
+          },
+          "lib/net6.0/UnityEngine.IMGUIModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.IMGUIModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ImageConversionModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ImageConversionModule.dll"
+          },
+          "lib/net6.0/UnityEngine.InputLegacyModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.InputLegacyModule.dll"
+          },
+          "lib/net6.0/UnityEngine.InputModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.InputModule.dll"
+          },
+          "lib/net6.0/UnityEngine.JSONSerializeModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.JSONSerializeModule.dll"
+          },
+          "lib/net6.0/UnityEngine.LocalizationModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.LocalizationModule.dll"
+          },
+          "lib/net6.0/UnityEngine.NVIDIAModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.NVIDIAModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ParticleSystemModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ParticleSystemModule.dll"
+          },
+          "lib/net6.0/UnityEngine.PerformanceReportingModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.PerformanceReportingModule.dll"
+          },
+          "lib/net6.0/UnityEngine.Physics2DModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.Physics2DModule.dll"
+          },
+          "lib/net6.0/UnityEngine.PhysicsModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.PhysicsModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ProfilerModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ProfilerModule.dll"
+          },
+          "lib/net6.0/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll"
+          },
+          "lib/net6.0/UnityEngine.ScreenCaptureModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.ScreenCaptureModule.dll"
+          },
+          "lib/net6.0/UnityEngine.SharedInternalsModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.SharedInternalsModule.dll"
+          },
+          "lib/net6.0/UnityEngine.SpriteMaskModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.SpriteMaskModule.dll"
+          },
+          "lib/net6.0/UnityEngine.SpriteShapeModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.SpriteShapeModule.dll"
+          },
+          "lib/net6.0/UnityEngine.StreamingModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.StreamingModule.dll"
+          },
+          "lib/net6.0/UnityEngine.SubstanceModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.SubstanceModule.dll"
+          },
+          "lib/net6.0/UnityEngine.SubsystemsModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.SubsystemsModule.dll"
+          },
+          "lib/net6.0/UnityEngine.TLSModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.TLSModule.dll"
+          },
+          "lib/net6.0/UnityEngine.TerrainModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.TerrainModule.dll"
+          },
+          "lib/net6.0/UnityEngine.TerrainPhysicsModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.TerrainPhysicsModule.dll"
+          },
+          "lib/net6.0/UnityEngine.TextCoreFontEngineModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.TextCoreFontEngineModule.dll"
+          },
+          "lib/net6.0/UnityEngine.TextCoreTextEngineModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.TextCoreTextEngineModule.dll"
+          },
+          "lib/net6.0/UnityEngine.TextRenderingModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.TextRenderingModule.dll"
+          },
+          "lib/net6.0/UnityEngine.TilemapModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.TilemapModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UI.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UI.dll"
+          },
+          "lib/net6.0/UnityEngine.UIElementsModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UIElementsModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UIElementsNativeModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UIElementsNativeModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UIModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UIModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UNETModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UNETModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UmbraModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UmbraModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityAnalyticsCommonModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityAnalyticsCommonModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityAnalyticsModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityAnalyticsModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityConnectModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityConnectModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityCurlModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityCurlModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityTestProtocolModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityTestProtocolModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityWebRequestAssetBundleModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityWebRequestAssetBundleModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityWebRequestAudioModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityWebRequestAudioModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityWebRequestModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityWebRequestModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityWebRequestTextureModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityWebRequestTextureModule.dll"
+          },
+          "lib/net6.0/UnityEngine.UnityWebRequestWWWModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.UnityWebRequestWWWModule.dll"
+          },
+          "lib/net6.0/UnityEngine.VFXModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.VFXModule.dll"
+          },
+          "lib/net6.0/UnityEngine.VRModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.VRModule.dll"
+          },
+          "lib/net6.0/UnityEngine.VehiclesModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.VehiclesModule.dll"
+          },
+          "lib/net6.0/UnityEngine.VideoModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.VideoModule.dll"
+          },
+          "lib/net6.0/UnityEngine.VirtualTexturingModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.VirtualTexturingModule.dll"
+          },
+          "lib/net6.0/UnityEngine.WindModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.WindModule.dll"
+          },
+          "lib/net6.0/UnityEngine.XRModule.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.XRModule.dll"
+          },
+          "lib/net6.0/UnityEngine.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "UnityEngine.dll"
+          }
+        }
+      },
+      "BlasII.ModdingAPI/2.1.0": {
+        "dependencies": {
+          "BlasII.GameLibs": "3.0.0",
+          "Il2CppInterop.Runtime": "1.4.5",
+          "LavaGang.MelonLoader": "0.6.1",
+          "Lib.Harmony": "2.2.2",
+          "Newtonsoft.Json": "13.0.3"
+        },
+        "runtime": {
+          "lib/net6.0/ModdingAPI.dll": {
+            "assemblyVersion": "2.1.0.0",
+            "fileVersion": "2.1.0.0",
+            "localPath": "ModdingAPI.dll"
+          }
+        }
+      },
+      "Iced/1.17.0": {
+        "runtime": {
+          "lib/netstandard2.1/Iced.dll": {
+            "assemblyVersion": "1.17.0.0",
+            "fileVersion": "1.17.0.0",
+            "localPath": "Iced.dll"
+          }
+        }
+      },
+      "Il2CppInterop.Common/1.4.5": {
+        "dependencies": {
+          "Iced": "1.17.0",
+          "Microsoft.Extensions.Logging.Abstractions": "6.0.1"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Il2CppInterop.Common.dll": {
+            "assemblyVersion": "1.4.5.0",
+            "fileVersion": "1.4.5.0",
+            "localPath": "Il2CppInterop.Common.dll"
+          }
+        }
+      },
+      "Il2CppInterop.Runtime/1.4.5": {
+        "dependencies": {
+          "Iced": "1.17.0",
+          "Il2CppInterop.Common": "1.4.5"
+        },
+        "runtime": {
+          "lib/net6.0/Il2CppInterop.Runtime.dll": {
+            "assemblyVersion": "1.4.5.0",
+            "fileVersion": "1.4.5.0",
+            "localPath": "Il2CppInterop.Runtime.dll"
+          }
+        }
+      },
+      "LavaGang.MelonLoader/0.6.1": {
+        "runtime": {
+          "lib/net6.0/MelonLoader.dll": {
+            "assemblyVersion": "0.6.1.0",
+            "fileVersion": "0.6.1.0",
+            "localPath": "MelonLoader.dll"
+          }
+        }
+      },
+      "Lib.Harmony/2.2.2": {
+        "dependencies": {
+          "MonoMod.Common": "22.6.3.1"
+        },
+        "runtime": {
+          "lib/net6.0/0Harmony.dll": {
+            "assemblyVersion": "2.2.2.0",
+            "fileVersion": "2.2.2.0",
+            "localPath": "0Harmony.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Logging.Abstractions/6.0.1": {
+        "runtime": {
+          "lib/net6.0/Microsoft.Extensions.Logging.Abstractions.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.0.322.12309",
+            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
+          }
+        }
+      },
+      "Mono.Cecil/0.11.4": {
+        "runtime": {
+          "lib/netstandard2.0/Mono.Cecil.Mdb.dll": {
+            "assemblyVersion": "0.11.4.0",
+            "fileVersion": "0.11.4.0",
+            "localPath": "Mono.Cecil.Mdb.dll"
+          },
+          "lib/netstandard2.0/Mono.Cecil.Pdb.dll": {
+            "assemblyVersion": "0.11.4.0",
+            "fileVersion": "0.11.4.0",
+            "localPath": "Mono.Cecil.Pdb.dll"
+          },
+          "lib/netstandard2.0/Mono.Cecil.Rocks.dll": {
+            "assemblyVersion": "0.11.4.0",
+            "fileVersion": "0.11.4.0",
+            "localPath": "Mono.Cecil.Rocks.dll"
+          },
+          "lib/netstandard2.0/Mono.Cecil.dll": {
+            "assemblyVersion": "0.11.4.0",
+            "fileVersion": "0.11.4.0",
+            "localPath": "Mono.Cecil.dll"
+          }
+        }
+      },
+      "MonoMod.Common/22.6.3.1": {
+        "dependencies": {
+          "Mono.Cecil": "0.11.4"
+        },
+        "runtime": {
+          "lib/net5.0/MonoMod.Common.dll": {
+            "assemblyVersion": "22.6.3.1",
+            "fileVersion": "22.6.3.1",
+            "localPath": "MonoMod.Common.dll"
+          }
+        }
+      },
+      "Newtonsoft.Json/13.0.3": {
+        "runtime": {
+          "lib/net6.0/Newtonsoft.Json.dll": {
+            "assemblyVersion": "13.0.0.0",
+            "fileVersion": "13.0.3.27908",
+            "localPath": "Newtonsoft.Json.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "BlasII.WeaponHearts/0.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "BlasII.GameLibs/3.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-WQUHozLRP2d52x3a8yQjt6XoBZQHSEalVKKCYwLzuxaUL/Tkxpv7TOclyVFO2qLSbwZwLpXgdPTHN9c9QnC2gw==",
+      "path": "blasii.gamelibs/3.0.0",
+      "hashPath": "blasii.gamelibs.3.0.0.nupkg.sha512"
+    },
+    "BlasII.ModdingAPI/2.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-dLni7T63tupzef3glSzBjMjt7K13vSwgo+BjBsQVGl7hg5KEmjhAhmZnLq8E96/B9Jk6bIcq+oXEhA7dWsf4Vw==",
+      "path": "blasii.moddingapi/2.1.0",
+      "hashPath": "blasii.moddingapi.2.1.0.nupkg.sha512"
+    },
+    "Iced/1.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8x+HCVTl/HHTGpscH3vMBhV8sknN/muZFw9s3TsI8SA6+c43cOTCi2+jE4KsU8pNLbJ++iF2ZFcpcXHXtDglnw==",
+      "path": "iced/1.17.0",
+      "hashPath": "iced.1.17.0.nupkg.sha512"
+    },
+    "Il2CppInterop.Common/1.4.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Bmov6SGRcbXNR/weTf4SzQxkwve4tkx1IDvb70O8IQIEqjq07O0qP/jtkxbm+60V5iMhZ4qzFV9PdNGZkzwbQA==",
+      "path": "il2cppinterop.common/1.4.5",
+      "hashPath": "il2cppinterop.common.1.4.5.nupkg.sha512"
+    },
+    "Il2CppInterop.Runtime/1.4.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NnZooBrmbBQUhA/Av/jiRxXj+VGXjR/HjQ4hHcTC1s7l6qnG21WGgO+LMJy0vXdgS/KU6igmiboxR+pQUALFlA==",
+      "path": "il2cppinterop.runtime/1.4.5",
+      "hashPath": "il2cppinterop.runtime.1.4.5.nupkg.sha512"
+    },
+    "LavaGang.MelonLoader/0.6.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wXVkP5J+Z/NhhAZsPXicDC8uVxrckzskp35d5ngzKVolwlWIwlRc4ZT25ch2DCESeGSh14hsLv9bROAfy08Hug==",
+      "path": "lavagang.melonloader/0.6.1",
+      "hashPath": "lavagang.melonloader.0.6.1.nupkg.sha512"
+    },
+    "Lib.Harmony/2.2.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-70KvWz+DiUELxafsYL/LHxA/jH3PDWeApLo/VwtnrpTvRWQ/eUdPfS/l5funmhZWOy41QXw6UjVv+6C57Nx77A==",
+      "path": "lib.harmony/2.2.2",
+      "hashPath": "lib.harmony.2.2.2.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Logging.Abstractions/6.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-dzB2Cgg+JmrouhjkcQGzSFjjvpwlq353i8oBQO2GWNjCXSzhbtBRUf28HSauWe7eib3wYOdb3tItdjRwAdwCSg==",
+      "path": "microsoft.extensions.logging.abstractions/6.0.1",
+      "hashPath": "microsoft.extensions.logging.abstractions.6.0.1.nupkg.sha512"
+    },
+    "Mono.Cecil/0.11.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-IC1h5g0NeJGHIUgzM1P82ld57knhP0IcQfrYITDPXlNpMYGUrsG5TxuaWTjaeqDNQMBDNZkB8L0rBnwsY6JHuQ==",
+      "path": "mono.cecil/0.11.4",
+      "hashPath": "mono.cecil.0.11.4.nupkg.sha512"
+    },
+    "MonoMod.Common/22.6.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7CUFpelStpHwdWhIJrwyn56f1IXe3OLrNc9oytWIvBu6mAFT4ELqH1o9gVjmMIN6xf1KPl+OTYd0YRUP8wRZ9g==",
+      "path": "monomod.common/22.6.3.1",
+      "hashPath": "monomod.common.22.6.3.1.nupkg.sha512"
+    },
+    "Newtonsoft.Json/13.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ==",
+      "path": "newtonsoft.json/13.0.3",
+      "hashPath": "newtonsoft.json.13.0.3.nupkg.sha512"
+    }
+  }
+}

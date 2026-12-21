@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+
+    <Title>Weapon Hearts</Title>
+    <Product>Weapon Hearts</Product>
+    <Authors>Arere800</Authors>
+    <Company>Arere800</Company>
+    <Description>Blasphemous 1 style hearts for every weapon</Description>
+    <Version>0.1.0</Version>
+
+    <RootNamespace>BlasII.WeaponHearts</RootNamespace>
+    <TargetName>WeaponHearts</TargetName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- Carpeta de mods del juego: el .dll se copia aqui al compilar -->
+    <DevFolder>C:\Program Files (x86)\Steam\steamapps\common\Blasphemous 2\Modding\</DevFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlasII.GameLibs" Version="3.0.0" />
+    <PackageReference Include="BlasII.ModdingAPI" Version="2.1.0" />
+  </ItemGroup>
+
+  <!-- Copia el mod a la carpeta del juego despues de compilar -->
+  <Target Name="CopyToGame" AfterTargets="PostBuildEvent" Condition="Exists('$(DevFolder)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DevFolder)plugins" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Weapon Hearts copiado a $(DevFolder)plugins" />
+  </Target>
+
+  <!-- Genera la clase ModInfo con el nombre, autor y version de arriba -->
+  <Target Name="AddGeneratedFile" BeforeTargets="BeforeCompile;CoreCompile" Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)ModInfo.cs">
+    <PropertyGroup>
+      <GeneratedText>
+        <![CDATA[ namespace $(RootNamespace) { internal static class ModInfo { public const string MOD_ID = "$(AssemblyName)"%3B public const string MOD_NAME = "$(Product)"%3B public const string MOD_AUTHOR = "$(Company)"%3B public const string MOD_VERSION = "$(Version)"%3B } } ]]>
+      </GeneratedText>
+      <GeneratedFilePath>$(IntermediateOutputPath)ModInfo.cs</GeneratedFilePath>
+    </PropertyGroup>
+    <ItemGroup>
+      <Compile Include="$(GeneratedFilePath)" />
+      <FileWrites Include="$(GeneratedFilePath)" />
+    </ItemGroup>
+    <WriteLinesToFile Lines="$(GeneratedText)" File="$(GeneratedFilePath)" WriteOnlyWhenDifferent="true" Overwrite="true" />
+  </Target>
+
+</Project>
