@@ -3,6 +3,7 @@ using Il2CppGame._3rd_party.Kinematic2D.Implementation.Scripts.Character_Abiliti
 using Il2CppGame._3rd_party.Kinematic2D.Implementation.Scripts.Character_Abilities.Movement;
 using Il2CppLightbug.Kinematic2D.Implementation;
 using Il2CppTGK.Game;
+using Il2CppTGK.Game.Components.Abilities;
 using UnityEngine;
 
 namespace BlasII.WeaponHearts.Effects;
@@ -29,7 +30,13 @@ internal static class DashMomentum
 
     private static GameObject _player;
     private static Dash _dash;
+    private static AirDash _airDash;
     private static HorizontalMovement _movement;
+
+    // Dash aereo: no tiene contador de tiempo, se detecta cuando baja la cantidad de dashes disponibles
+    private static int _lastAirDashes;
+    private static float _airDashTimeLeft;
+    private static bool _wasAirDashing;
 
     private static bool _wasDashing;
     private static bool _boosted;
@@ -41,19 +48,25 @@ internal static class DashMomentum
         if (!FindPlayer())
             return;
 
-        bool dashing = _dash.timeLeft > 0;
+        bool groundDashing = _dash.timeLeft > 0;
+        bool airDashing = UpdateAirDash();
+        bool dashing = groundDashing || airDashing;
 
         if (!Enabled)
         {
             EndBoost();
-            _wasDashing = dashing;
+            _wasDashing = groundDashing;
+            _wasAirDashing = airDashing;
             return;
         }
 
-        // Termino un dash: caminar a la velocidad del dash
-        if (_wasDashing && !dashing)
-            StartBoost();
-        _wasDashing = dashing;
+        // Termino un dash (en el suelo o en el aire): caminar a la velocidad del dash
+        if (_wasDashing && !groundDashing)
+            StartBoost(_dash.dashSpeed);
+        if (_wasAirDashing && !airDashing && _airDash != null)
+            StartBoost(_airDash.dashSpeed);
+        _wasDashing = groundDashing;
+        _wasAirDashing = airDashing;
 
         if (!_boosted)
             return;
@@ -81,7 +94,25 @@ internal static class DashMomentum
             EndBoost();
     }
 
-    private static void StartBoost()
+    /// <summary>Devuelve true mientras dura un dash aereo</summary>
+    private static bool UpdateAirDash()
+    {
+        if (_airDash == null)
+            return false;
+
+        int dashes = _airDash.airDashesLeft;
+        if (dashes < _lastAirDashes)
+            _airDashTimeLeft = Mathf.Max(_airDash.dashDuration, 0.1f);
+        _lastAirDashes = dashes;
+
+        if (_airDashTimeLeft <= 0)
+            return false;
+
+        _airDashTimeLeft -= Time.deltaTime;
+        return _airDashTimeLeft > 0;
+    }
+
+    private static void StartBoost(float dashSpeed)
     {
         var profile = _movement.horizontalData;
         if (profile == null)
@@ -97,7 +128,6 @@ internal static class DashMomentum
         _boostTime = 0;
         _stillTime = 0;
 
-        float dashSpeed = _dash.dashSpeed;
         if (dashSpeed > profile.walkSpeed)
             profile.walkSpeed = dashSpeed;
     }
@@ -167,6 +197,7 @@ internal static class DashMomentum
         EndBoost();
         _player = player;
         _dash = null;
+        _airDash = null;
         _movement = null;
 
         foreach (var component in player.GetComponentsInChildren<Component>(true))
@@ -177,6 +208,8 @@ internal static class DashMomentum
             string type = component.GetIl2CppType().Name;
             if (type == "Dash" && _dash == null)
                 _dash = component.TryCast<Dash>();
+            else if (type == "AirDash" && _airDash == null)
+                _airDash = component.TryCast<AirDash>();
             else if (type == "HorizontalMovement" && _movement == null)
                 _movement = component.TryCast<HorizontalMovement>();
         }
