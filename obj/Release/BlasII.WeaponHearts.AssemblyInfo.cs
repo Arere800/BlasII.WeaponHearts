@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Blasphemous 1 style hearts for every weapon")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.1.0+6f8e06c7b9056ca01834c64d17de76c95d3b2ef1")]
 [assembly: System.Reflection.AssemblyProductAttribute("Weapon Hearts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlasII.WeaponHearts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.1.0.0")]

@@ -13,7 +13,10 @@ internal class HeartInfo
     /// <summary>Identificador unico (no cambiarlo despues de usarlo, se guardara con la partida)</summary>
     public string Id { get; set; } = string.Empty;
 
-    /// <summary>Nombre que se ve en la lista</summary>
+    /// <summary>
+    /// Nombre (opcional, solo de respaldo). Los textos van en Modding\localization\Weapon Hearts.txt
+    /// con las claves ID.name y ID.desc
+    /// </summary>
     public string Name { get; set; } = string.Empty;
 
     /// <summary>Texto de la derecha. Se puede usar \n para saltos de linea y &lt;color=#e91a23&gt;texto&lt;/color&gt;</summary>
@@ -85,7 +88,7 @@ internal static class HeartDatabase
         { "Veredicto", Example("INC", "Incienso", 5) },
         { "Sarmiento y Centella", Example("EMP", "Empuñadura", 4) },
         { "Ruego al Alba", Example("ROS", "Rosario", 6) },
-        { "Mea Culpa", Example("COR", "Corazón", 8) },
+        { "Mea Culpa", Example("COR", "Corazón", 3) },
         { "Embrujo", Example("CAD", "Cadena", 3) },
     };
 
@@ -94,12 +97,7 @@ internal static class HeartDatabase
         var list = new List<HeartInfo>();
         for (int i = 1; i <= count; i++)
         {
-            list.Add(new HeartInfo
-            {
-                Id = $"{prefix}{i:00}",
-                Name = $"{name} de prueba {i}",
-                Description = $"Descripción de prueba del {name.ToLower()} número {i}.\nAquí irá su efecto.",
-            });
+            list.Add(new HeartInfo { Id = $"{prefix}{i:00}" });
         }
         return list;
     }

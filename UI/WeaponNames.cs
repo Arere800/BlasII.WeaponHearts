@@ -5,7 +5,9 @@ namespace BlasII.WeaponHearts.UI;
 /// </summary>
 internal static class WeaponNames
 {
-    public static string GetMenuName(string weaponId) => weaponId switch
+    public static string GetMenuName(string weaponId) => Loc.Get($"menu.title.{weaponId}", DefaultName(weaponId));
+
+    private static string DefaultName(string weaponId) => weaponId switch
     {
         "Censer" => "INCIENSOS",
         "Rapier" => "EMPUÑADURAS",

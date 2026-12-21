@@ -278,6 +278,7 @@ internal class HeartsMenu
         HeartDatabase.Load(Main.WeaponHearts);
 
         _openWeaponId = CurrentWeaponId();
+        _lastWeaponIdx = -99; // vuelve a poner el texto del boton (por si cambio el idioma)
         _equipped.TryGetValue(_openWeaponId, out var equippedId);
         _list.Fill(HeartDatabase.GetItems(_openWeaponId), equippedId);
         _heldDir = 0;

@@ -12,3 +12,4 @@ C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHeart
 C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\WeaponHearts.pdb
 C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\ref\WeaponHearts.dll
 C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.W.FB14D387.Up2Date
+C:\Users\diama\OneDrive\Documentos\GitHub\BlasII.WeaponHearts\BlasII.WeaponHearts\obj\Release\BlasII.WeaponHearts.sourcelink.json

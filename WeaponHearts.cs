@@ -16,8 +16,12 @@ public class WeaponHearts : BlasIIMod, ISlotPersistentMod<HeartsSaveData>
 
     internal HeartsMenu Menu { get; } = new();
 
+    internal HeartsConfig Config { get; private set; }
+
     protected override void OnInitialize()
     {
+        Config = ConfigHandler.Load<HeartsConfig>();
+        LocalizationHandler.RegisterDefaultLanguage("en");
         ModLog.Info($"Weapon Hearts {ModInfo.MOD_VERSION} cargado");
     }
 

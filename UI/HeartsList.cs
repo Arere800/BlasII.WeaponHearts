@@ -1,3 +1,4 @@
+using BlasII.ModdingAPI;
 using BlasII.WeaponHearts.Data;
 using Il2CppTGK.Game.Components.UI;
 using Il2CppTMPro;
@@ -19,6 +20,13 @@ internal class HeartsList
     private readonly GameObject _header;
     private readonly Image _image;
     private readonly Sprite _defaultSprite;
+    private readonly Image _customFrame;
+    private readonly Image _customHeart;
+    private readonly Dictionary<string, Sprite> _frameSprites = new();
+
+
+    /// <summary>Cada pixel de las imagenes propias se dibuja como un bloque de 3x3 (como el resto del juego)</summary>
+    private const float PIXEL_SCALE = 3;
     private Sprite _equippedSprite;
     private bool _searchedEquippedSprite;
     private readonly Dictionary<string, List<Sprite>> _customFrames = new();
@@ -48,6 +56,13 @@ internal class HeartsList
         _header = window.Find("RightSide/Retribution/UI PixelText With Shadow Header")?.gameObject;
         _image = UIHelper.Get<Image>(window.Find("RightSide/Retribution/image"));
         _defaultSprite = _image != null ? _image.sprite : null;
+        if (_image != null)
+        {
+            // Imagenes propias: marco (fondo) y corazon, como hijos de la imagen original
+            // para no alterar el acomodo de la ventana
+            _customFrame = CreateChildImage(_image.transform, "HeartFrame");
+            _customHeart = CreateChildImage(_image.transform, "HeartCustom");
+        }
 
         var templateTransform = _content != null ? _content.Find("Template") : null;
         _template = templateTransform != null ? templateTransform.gameObject : null;
@@ -101,7 +116,7 @@ internal class HeartsList
             if (hint != null)
                 hint.gameObject.SetActive(false);
 
-            UIHelper.SetText(row.transform.Find("element/Caption")?.gameObject, items[i].Name);
+            UIHelper.SetText(row.transform.Find("element/Caption")?.gameObject, Loc.Get($"{items[i].Id}.name", string.IsNullOrEmpty(items[i].Name) ? items[i].Id : items[i].Name));
 
             var icon = GetCustomIcon(items[i].Id);
             var iconImage = UIHelper.Get<Image>(row.transform.Find("element/Imagen"));
@@ -169,8 +184,8 @@ internal class HeartsList
 
         var item = SelectedItem;
         bool selectedEquipped = item != null && item.Id == _equippedId;
-        UIHelper.SetText(_description, item != null ? item.Description : string.Empty);
-        UIHelper.SetText(_header, selectedEquipped ? "EQUIPADO" : string.Empty);
+        UIHelper.SetText(_description, item != null ? Loc.Get($"{item.Id}.desc", item.Description) : string.Empty);
+        UIHelper.SetText(_header, selectedEquipped ? Loc.Get("menu.equipped", "EQUIPADO") : string.Empty);
 
         if (_image != null)
         {
@@ -182,9 +197,14 @@ internal class HeartsList
                 _frameTimer = 0;
             }
 
-            _image.sprite = _frames != null && _frames.Count > 0
-                ? _frames[0]
-                : (selectedEquipped ? GetEquippedSprite() ?? _defaultSprite : _defaultSprite);
+            bool custom = _frames != null && _frames.Count > 0;
+
+            // Sin imagen propia: la calavera del juego
+            _image.enabled = !custom;
+            if (!custom)
+                _image.sprite = selectedEquipped ? GetEquippedSprite() ?? _defaultSprite : _defaultSprite;
+
+            ShowCustom(custom ? _frames[0] : null, custom ? GetFrameSprite(item.Id) : null);
         }
     }
 
@@ -194,14 +214,18 @@ internal class HeartsList
         if (_image == null || _frames == null || _frames.Count < 2)
             return;
 
+        // El cuadro se calcula con el tiempo total, asi cada cuadro dura exactamente lo mismo
+        // (antes se reiniciaba el contador y unos cuadros duraban mas que otros)
         float fps = SelectedItem != null && SelectedItem.Fps > 0 ? SelectedItem.Fps : 10;
         _frameTimer += deltaTime;
-        if (_frameTimer < 1f / fps)
+
+        int frame = (int)(_frameTimer * fps) % _frames.Count;
+        if (frame == _frame)
             return;
 
-        _frameTimer = 0;
-        _frame = (_frame + 1) % _frames.Count;
-        _image.sprite = _frames[_frame];
+        _frame = frame;
+        if (_customHeart != null)
+            _customHeart.sprite = _frames[_frame];
     }
 
     /// <summary>
@@ -223,12 +247,9 @@ internal class HeartsList
         {
             frames.Add(single);
         }
-        else if (item.FrameWidth > 0 && item.FrameHeight > 0
-            && files.LoadDataAsFixedSpritesheet($"images/{id}_sheet.png", new Vector2(item.FrameWidth, item.FrameHeight), out Sprite[] sheet))
+        else if (files.LoadDataAsSprite($"images/{id}_sheet.png", out Sprite whole))
         {
-            int count = item.Frames > 0 ? Mathf.Min(item.Frames, sheet.Length) : sheet.Length;
-            for (int i = 0; i < count; i++)
-                frames.Add(sheet[i]);
+            LoadSheet(item, whole, frames);
         }
         else
         {
@@ -239,6 +260,111 @@ internal class HeartsList
         var result = frames.Count > 0 ? frames : null;
         _customFrames[id] = result;
         return result;
+    }
+
+    // ---------- Imagen propia con marco ----------
+
+    private static Image CreateChildImage(Transform parent, string name)
+    {
+        var obj = new GameObject(name);
+        obj.transform.SetParent(parent, false);
+        var image = obj.AddComponent<Image>();
+        image.raycastTarget = false;
+        var rect = image.rectTransform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0);
+        rect.pivot = new Vector2(0.5f, 0);
+        obj.SetActive(false);
+        return image;
+    }
+
+    /// <summary>
+    /// Muestra el corazon (y el marco si hay) a escala x3, pegados al borde de abajo del recuadro.
+    /// El corazon va centrado dentro del marco
+    /// </summary>
+    private void ShowCustom(Sprite heart, Sprite frame)
+    {
+        if (_customHeart == null)
+            return;
+
+        _customHeart.gameObject.SetActive(heart != null);
+        _customFrame.gameObject.SetActive(heart != null && frame != null);
+        if (heart == null)
+            return;
+
+        var config = Main.WeaponHearts.Config;
+        float heartScale = config != null && config.HeartScale > 0 ? config.HeartScale : PIXEL_SCALE;
+        float frameScale = config != null && config.FrameScale > 0 ? config.FrameScale : PIXEL_SCALE;
+        float bottom = config != null ? config.BottomMargin : 0;
+
+        var heartSize = heart.rect.size * heartScale;
+        _customHeart.sprite = heart;
+        _customHeart.rectTransform.sizeDelta = heartSize;
+
+        if (frame != null)
+        {
+            var frameSize = frame.rect.size * frameScale;
+            _customFrame.sprite = frame;
+            _customFrame.rectTransform.sizeDelta = frameSize;
+            _customFrame.rectTransform.anchoredPosition = new Vector2(0, bottom);
+
+            // Corazon centrado dentro del marco (redondeado a pixeles de pantalla)
+            float offsetY = Mathf.Round((frameSize.y - heartSize.y) / 2);
+            float offsetX = Mathf.Round((frameSize.x - heartSize.x) / 2) - (frameSize.x - heartSize.x) / 2;
+            _customHeart.rectTransform.anchoredPosition = new Vector2(offsetX, bottom + offsetY);
+        }
+        else
+        {
+            _customHeart.rectTransform.anchoredPosition = new Vector2(0, bottom);
+        }
+    }
+
+    /// <summary>Marco de fondo (opcional): images\ID_marco.png o, para todos, images\marco.png</summary>
+    private Sprite GetFrameSprite(string id)
+    {
+        if (_frameSprites.TryGetValue(id, out var cached))
+            return cached;
+
+        var files = Main.WeaponHearts.FileHandler;
+        if (!files.LoadDataAsSprite($"images/{id}_marco.png", out Sprite frame))
+        {
+            if (!_frameSprites.TryGetValue("", out frame))
+            {
+                files.LoadDataAsSprite("images/marco.png", out frame);
+                _frameSprites[""] = frame;
+            }
+        }
+
+        _frameSprites[id] = frame;
+        return frame;
+    }
+
+    /// <summary>Corta la hoja de sprites en cuadros, revisando antes que las medidas cuadren</summary>
+    private static void LoadSheet(HeartInfo item, Sprite whole, List<Sprite> frames)
+    {
+        string file = $"{item.Id}_sheet.png";
+        int width = (int)whole.rect.width, height = (int)whole.rect.height;
+        int frameWidth = item.FrameWidth, frameHeight = item.FrameHeight;
+
+        if (frameWidth <= 0 || frameHeight <= 0 || width % frameWidth != 0 || height % frameHeight != 0)
+        {
+            ModLog.Error($"{file} mide {width}x{height}, que no se puede dividir en cuadros de {frameWidth}x{frameHeight}. " +
+                $"Revisa FrameWidth y FrameHeight de {item.Id} en hearts.json");
+            return;
+        }
+
+        try
+        {
+            if (!Main.WeaponHearts.FileHandler.LoadDataAsFixedSpritesheet($"images/{file}", new Vector2(frameWidth, frameHeight), out Sprite[] sheet))
+                return;
+
+            int count = item.Frames > 0 ? Mathf.Min(item.Frames, sheet.Length) : sheet.Length;
+            for (int i = 0; i < count; i++)
+                frames.Add(sheet[i]);
+        }
+        catch (System.Exception e)
+        {
+            ModLog.Error($"No se pudo cortar {file}: {e.Message}");
+        }
     }
 
     /// <summary>Icono propio de la lista (opcional): images\ID_icon.png</summary>
