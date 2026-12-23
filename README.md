@@ -4,7 +4,7 @@ Brings **Blasphemous 1 style hearts** to Blasphemous 2. Each weapon can have one
 
 > **Work in progress:** for now only the **3 Mea Culpa hearts** are included. You can also [create your own hearts](../../wiki/Creating-Hearts).
 
-<!-- IMAGEN: captura de la ventana de corazones (images/hearts-window.png) -->
+![Prie dieu figure](images/prie-dieu-figure.png)
 
 ## Features
 
