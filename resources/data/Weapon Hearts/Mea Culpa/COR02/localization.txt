@@ -1,0 +1,8 @@
+lang: en
+name: Smoking Heart of Incense
+desc: Increases Prayer damage by 100% and adds 5 seconds to time-based Prayers.\n<color=#e91a23>Prayers cost twice as much</color>.
+
+lang: es
+name: Humeante Corazón de Incienso
+desc: Aumenta en un 100% el daño de los Rezos y añade 5 segundos a los Rezos basados en tiempo.\n<color=#e91a23>Duplica el coste de los Rezos</color>.
+

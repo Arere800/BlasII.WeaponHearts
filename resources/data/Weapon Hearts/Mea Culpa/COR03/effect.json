@@ -1,0 +1,11 @@
+{
+  "Effects": [
+    {
+      "Type": "DashMomentum"
+    },
+    {
+      "Type": "DamageTaken",
+      "Percent": 100
+    }
+  ]
+}

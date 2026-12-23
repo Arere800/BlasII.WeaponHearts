@@ -1,0 +1,16 @@
+{
+  "Effects": [
+    {
+      "Type": "PrayerDamage",
+      "Percent": 100
+    },
+    {
+      "Type": "FervourCost",
+      "Percent": 100
+    },
+    {
+      "Type": "PrayerDuration",
+      "Seconds": 5
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "Fps": 8,
+  "FrameWidth": 96,
+  "FrameHeight": 300,
+  "Frames": 0,
+  "AppearFps": 10,
+  "AppearDistance": 160,
+  "OffsetX": 0,
+  "OffsetY": 0,
+  "BobAmplitude": 4,
+  "BobPeriod": 3,
+  "SortingLayer": "After Player",
+  "SortingOrder": -2,
+  "OnlyWhenKneeling": false,
+  "FadeTime": 0.5
+}

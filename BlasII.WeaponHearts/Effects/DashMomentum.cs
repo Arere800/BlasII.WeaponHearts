@@ -45,6 +45,14 @@ internal static class DashMomentum
 
     public static void Update()
     {
+        // Sin el corazon equipado no hay nada que hacer (solo terminar un impulso que quedara activo)
+        if (!Enabled && !_boosted)
+        {
+            _wasDashing = false;
+            _wasAirDashing = false;
+            return;
+        }
+
         if (!FindPlayer())
             return;
 
@@ -192,8 +200,8 @@ internal static class DashMomentum
         if (player == null)
             return false;
 
-        if (player == _player && _dash != null && _movement != null)
-            return true;
+        if (_player != null && player.Pointer == _player.Pointer)
+            return _dash != null && _movement != null; // ya se busco en este personaje (aunque haya fallado)
 
         EndBoost();
         _player = player;

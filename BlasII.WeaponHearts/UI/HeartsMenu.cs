@@ -3,14 +3,18 @@ using BlasII.ModdingAPI.Input;
 using BlasII.WeaponHearts.Data;
 using BlasII.WeaponHearts.Effects;
 using System.Collections.Generic;
+using Il2CppTGK.Game;
 using Il2CppTGK.Game.Components.UI;
+using Il2CppTGK.InputSystem;
 using UnityEngine;
 
 namespace BlasII.WeaponHearts.UI;
 
 /// <summary>
 /// Boton en la pestaña de armas del inventario y ventana de corazones,
-/// copiados del boton y la ventana DOMINE de la pestaña Penitente
+/// copiados del boton y la ventana DOMINE de la pestaña Penitente.
+/// Desde el inventario la ventana es solo para consultar;
+/// para equipar hay que abrirla (con N) desde el menu del reclinatorio
 /// </summary>
 internal class HeartsMenu
 {
@@ -39,6 +43,18 @@ internal class HeartsMenu
     private string _openWeaponId;
     private readonly Dictionary<string, string> _equipped = new();
 
+    // Reclinatorio (prie dieu)
+    private PrieuDieuMenuLogic _prieDieu;
+    private CanvasGroup _prieDieuCanvas;
+    private bool _fromPrieDieu;
+    private readonly List<string> _prieDieuWeapons = new();
+    private int _prieDieuWeaponIdx;
+    private int _heldHorizontal;
+    private float _repeatHorizontalLeft;
+
+    // Donde va la ventana: con el inventario (Interfaces) o con el reclinatorio (InGame)
+    private Transform _inventoryWindowParent;
+
     // Repeticion al mantener arriba/abajo
     private const float AXIS_DEADZONE = 0.5f;
     private const float REPEAT_DELAY = 0.35f;
@@ -59,7 +75,7 @@ internal class HeartsMenu
                 _equipped[pair.Key] = pair.Value;
         }
 
-        HeartEffects.Refresh(_equipped.Values);
+        HeartEffects.Refresh(_equipped);
         ModLog.Info($"Objetos equipados cargados: {_equipped.Count}");
     }
 
@@ -69,30 +85,50 @@ internal class HeartsMenu
     /// <summary>True mientras la ventana esta abierta o en transicion</summary>
     public bool IsBlocking => _state != State.Closed || Time.frameCount <= GuardFrame;
 
-    /// <summary>Transform del inventario (para saber que bloquear)</summary>
-    public Transform InventoryRoot => _inventory != null ? _inventory.transform : null;
+    /// <summary>Ventana de fondo que hay que bloquear (el inventario o el menu del reclinatorio)</summary>
+    public Transform BlockRoot => _fromPrieDieu
+        ? (_prieDieu != null ? _prieDieu.transform : null)
+        : (_inventory != null ? _inventory.transform : null);
+
+    /// <summary>True mientras el jugador esta arrodillado en un reclinatorio</summary>
+    public bool IsKneeling
+    {
+        get
+        {
+            var prieDieu = FindPrieDieuMenu();
+            return prieDieu != null && prieDieu.gameObject.activeInHierarchy;
+        }
+    }
+
+    /// <summary>True si la ventana se abrio desde el reclinatorio (ahi si se puede equipar)</summary>
+    public bool FromPrieDieu => _fromPrieDieu;
 
     public void OnSceneChanged()
     {
         if (_state != State.Closed)
             ForceClose();
 
-        HeartEffects.Refresh(_equipped.Values);
+        HeartEffects.Refresh(_equipped);
     }
 
     public void Update()
     {
-        if (!FindInventory())
-            return;
-
-        EnsureButton();
-        UpdateButtonText();
+        bool hasInventory = FindInventory();
+        if (hasInventory)
+        {
+            EnsureButton();
+            UpdateButtonText();
+        }
 
         switch (_state)
         {
             case State.Closed:
-                if (_weaponsTab.activeInHierarchy && Input.GetButtonDown(ButtonType.UIL3))
-                    Open();
+                if (!Input.GetButtonDown(ButtonType.UIL3))
+                    break;
+                if (hasInventory && _weaponsTab.activeInHierarchy)
+                    OpenFromInventory();
+                else if (IsPrieDieuMenuFocused())
+                    OpenFromPrieDieu();
                 break;
 
             case State.Opening:
@@ -103,13 +139,16 @@ internal class HeartsMenu
                 break;
 
             case State.Open:
-                if (!_weaponsTab.activeInHierarchy)
+                if (!IsContextActive())
                     ForceClose();
                 else if (Input.GetButtonDown(ButtonType.UICancel) || Input.GetButtonDown(ButtonType.UIL3))
                     StartClosing();
                 else
                 {
+                    if (_fromPrieDieu)
+                        HandleWeaponSwitch();
                     HandleListInput();
+                    _list.Scroll(GetScrollAxis(), Time.unscaledDeltaTime);
                     _list.Animate(Time.unscaledDeltaTime);
                 }
                 break;
@@ -121,6 +160,14 @@ internal class HeartsMenu
                     FinishClosing();
                 break;
         }
+    }
+
+    /// <summary>La ventana de fondo sigue abierta (si no, se cierra la nuestra)</summary>
+    private bool IsContextActive()
+    {
+        if (_fromPrieDieu)
+            return _prieDieu != null && _prieDieu.gameObject.activeInHierarchy;
+        return _weaponsTab != null && _weaponsTab.activeInHierarchy;
     }
 
     private static InputHandler Input => Main.WeaponHearts.InputHandler;
@@ -164,15 +211,69 @@ internal class HeartsMenu
         return false;
     }
 
-    /// <summary>Busca la ventana DOMINE original (la copia activa)</summary>
-    private static ChallengesMenuLogic FindChallengesMenu()
+    /// <summary>
+    /// Busca la ventana DOMINE para copiarla: la copia que crea el juego si existe,
+    /// y si no (fuera de NG+ o sin haber abierto DOMINE) la plantilla original, que siempre esta cargada
+    /// </summary>
+    private static ChallengesMenuLogic FindChallengesMenu(out bool isTemplate)
     {
+        ChallengesMenuLogic template = null;
         foreach (var menu in Resources.FindObjectsOfTypeAll<ChallengesMenuLogic>())
         {
             if (menu.name.Contains("(Clone)"))
+            {
+                isTemplate = false;
                 return menu;
+            }
+            template ??= menu;
         }
-        return null;
+
+        isTemplate = template != null;
+        return template;
+    }
+
+    // ---------- Reclinatorio ----------
+
+    /// <summary>Busca el menu del reclinatorio (la copia que usa el juego)</summary>
+    private PrieuDieuMenuLogic FindPrieDieuMenu()
+    {
+        if (_prieDieu != null)
+            return _prieDieu;
+
+        foreach (var menu in Resources.FindObjectsOfTypeAll<PrieuDieuMenuLogic>())
+        {
+            if (menu.name.Contains("(Clone)"))
+            {
+                _prieDieu = menu;
+                _prieDieuCanvas = menu.GetComponent<CanvasGroup>() ?? menu.gameObject.AddComponent<CanvasGroup>();
+                break;
+            }
+        }
+        return _prieDieu;
+    }
+
+    /// <summary>
+    /// True si el jugador esta arrodillado con el menu del reclinatorio a la vista
+    /// (no dentro del retablo, el confesor u otra ventana abierta desde ahi)
+    /// </summary>
+    private bool IsPrieDieuMenuFocused()
+    {
+        var prieDieu = FindPrieDieuMenu();
+        if (prieDieu == null || !prieDieu.gameObject.activeInHierarchy)
+            return false;
+
+        foreach (var window in Resources.FindObjectsOfTypeAll<UIWindowLogic>())
+        {
+            if (window == null || !window.gameObject.activeInHierarchy || window.Pointer == prieDieu.Pointer)
+                continue;
+
+            // Solo cuentan las ventanas de menus (retablo, confesor...), que estan en "Interfaces".
+            // Las del juego (vida, fervor, avisos de zona...) estan en otras capas y siempre estan abiertas
+            var parent = window.transform.parent;
+            if (parent != null && parent.name == "Interfaces")
+                return false;
+        }
+        return true;
     }
 
     // ---------- Boton ----------
@@ -242,53 +343,143 @@ internal class HeartsMenu
         if (_window != null)
             return true;
 
-        var source = FindChallengesMenu();
+        var source = FindChallengesMenu(out bool isTemplate);
         if (source == null)
         {
             ModLog.Error("No se encontro la ventana DOMINE para copiarla");
             return false;
         }
 
+        // La copia del juego esta junto al inventario; la plantilla no tiene padre, asi que se usa el del inventario
+        _inventoryWindowParent = !isTemplate ? source.transform.parent
+            : _inventory != null ? _inventory.transform.parent : null;
+        if (_inventoryWindowParent == null)
+        {
+            ModLog.Error("No se encontro donde poner la ventana de corazones");
+            return false;
+        }
+
         _fadeIn = source.fadeInTime;
         _fadeOut = source.fadeOutTime;
 
-        _window = Object.Instantiate(source.gameObject, source.transform.parent);
+        // Se apaga la original un momento para que la copia nazca apagada
+        // (asi no se ejecuta la logica de desafios antes de quitarla)
+        bool wasActive = source.gameObject.activeSelf;
+        source.gameObject.SetActive(false);
+        _window = Object.Instantiate(source.gameObject, _inventoryWindowParent);
+        source.gameObject.SetActive(wasActive);
+
         _window.name = WINDOW_NAME;
-        _window.SetActive(false);
         Object.DestroyImmediate(_window.GetComponent<ChallengesMenuLogic>());
 
-        UIHelper.DisableLocalization(_window);
+        // Solo se apaga la traduccion del juego en los textos que cambiamos nosotros;
+        // el resto (como el boton "Volver") lo sigue traduciendo el juego
+        foreach (string path in new[] { "title/caption", "RightSide/Description/viewport/Content/UI PixelText With Shadow", "RightSide/Retribution/UI PixelText With Shadow Header", "LeftSide/Chalenges list/Content/Template" })
+        {
+            var child = _window.transform.Find(path);
+            if (child != null)
+                UIHelper.DisableLocalization(child.gameObject);
+        }
         DisableNavigation(_window);
+        // El boton "Aplicar" de DOMINE no se usa (en la plantilla sale encima de "Volver")
+        var apply = _window.transform.Find("LeftSide/Buttons/Apply");
+        if (apply != null)
+            apply.gameObject.SetActive(false);
+
         _list = new HeartsList(_window.transform);
 
         _windowCanvas = _window.GetComponent<CanvasGroup>();
-        ModLog.Info("Ventana de corazones creada");
+        ModLog.Info(isTemplate ? "Ventana de corazones creada (desde la plantilla)" : "Ventana de corazones creada");
         return true;
     }
 
-    private void Open()
+    /// <summary>Desde la pestaña de armas del inventario: solo consultar, del arma seleccionada</summary>
+    private void OpenFromInventory()
     {
         if (!EnsureWindow())
             return;
 
-        var caption = _window.transform.Find("title/caption");
-        UIHelper.SetText(caption != null ? caption.gameObject : null, CurrentMenuName());
-
-        // Se relee el archivo cada vez que se abre, para ver los cambios sin reiniciar el juego
-        HeartDatabase.Load(Main.WeaponHearts);
+        _fromPrieDieu = false;
+        SetWindowParent(_inventoryWindowParent);
+        ReloadData();
 
         _openWeaponId = CurrentWeaponId();
         _lastWeaponIdx = -99; // vuelve a poner el texto del boton (por si cambio el idioma)
+        FillList(CurrentMenuName());
+        ShowWindow();
+    }
+
+    /// <summary>Desde el menu del reclinatorio: se puede equipar, y se cambia de arma con izquierda/derecha</summary>
+    private void OpenFromPrieDieu()
+    {
+        if (_inventory == null)
+            FindInventory();
+        if (!EnsureWindow())
+            return;
+
+        ReloadData();
+
+        // Solo las armas que tienen algun objeto
+        _prieDieuWeapons.Clear();
+        foreach (string weapon in HeartDatabase.WEAPONS)
+        {
+            if (HeartDatabase.GetItems(weapon).Count > 0)
+                _prieDieuWeapons.Add(weapon);
+        }
+        if (_prieDieuWeapons.Count == 0)
+        {
+            ModLog.Info("No hay objetos para ninguna arma");
+            return;
+        }
+
+        _fromPrieDieu = true;
+        SetWindowParent(_prieDieu.transform.parent);
+        _prieDieuWeaponIdx = Mathf.Clamp(_prieDieuWeaponIdx, 0, _prieDieuWeapons.Count - 1);
+        _heldHorizontal = 0;
+        FillPrieDieuWeapon();
+        ShowWindow();
+    }
+
+    /// <summary>Se releen las carpetas cada vez que se abre, para ver los cambios sin reiniciar el juego</summary>
+    private void ReloadData()
+    {
+        HeartDatabase.Load();
+        _list.ClearCache();
+    }
+
+    private void FillPrieDieuWeapon()
+    {
+        _openWeaponId = _prieDieuWeapons[_prieDieuWeaponIdx];
+        string title = WeaponNames.GetMenuName(_openWeaponId);
+        if (_prieDieuWeapons.Count > 1)
+            title = $"< {title} >";
+        FillList(title);
+    }
+
+    private void FillList(string title)
+    {
+        var caption = _window.transform.Find("title/caption");
+        UIHelper.SetText(caption != null ? caption.gameObject : null, title);
+
         _equipped.TryGetValue(_openWeaponId, out var equippedId);
         _list.Fill(HeartDatabase.GetItems(_openWeaponId), equippedId);
         _heldDir = 0;
+    }
 
+    private void ShowWindow()
+    {
         _window.transform.SetAsLastSibling();
         _window.SetActive(true);
         SetFade(0);
 
         _state = State.Opening;
         _time = 0;
+    }
+
+    private void SetWindowParent(Transform parent)
+    {
+        if (parent != null && _window.transform.parent != parent)
+            _window.transform.SetParent(parent, false);
     }
 
     private void StartClosing()
@@ -343,14 +534,90 @@ internal class HeartsMenu
 
         if (Input.GetButtonDown(ButtonType.UIConfirm))
         {
+            // Solo se equipa en el reclinatorio (salvo que la opcion EquipAnywhere este activada)
+            var config = Main.WeaponHearts.Config;
+            if (!_fromPrieDieu && (config == null || !config.EquipAnywhere))
+            {
+                _list.ShowNotice(Loc.Get("menu.prieDieuOnly", "SOLO EN UN RECLINATORIO"));
+                return;
+            }
+
             string equipped = _list.ToggleEquip();
             if (equipped == null)
                 _equipped.Remove(_openWeaponId);
             else
                 _equipped[_openWeaponId] = equipped;
             ModLog.Info($"{_openWeaponId}: equipado {equipped ?? "nada"}");
-            HeartEffects.Refresh(_equipped.Values);
+            HeartEffects.Refresh(_equipped);
         }
+    }
+
+    // ---------- Desplazar la descripcion (stick derecho / I y K) ----------
+
+    private InputData _scrollUp, _scrollDown;
+    private bool _scrollSearched;
+
+    /// <summary>+1 = subir, -1 = bajar. Usa las mismas entradas que el juego para sus textos largos</summary>
+    private float GetScrollAxis()
+    {
+        var input = CoreCache.Input;
+        if (input == null)
+            return 0;
+
+        if (_scrollUp == null || _scrollDown == null)
+        {
+            if (_scrollSearched)
+                return 0;
+            _scrollSearched = true;
+
+            foreach (var data in Resources.FindObjectsOfTypeAll<InputData>())
+            {
+                if (data.name == "UI Vertical Right +")
+                    _scrollUp = data;
+                else if (data.name == "UI Vertical Right -")
+                    _scrollDown = data;
+            }
+            if (_scrollUp == null || _scrollDown == null)
+                return 0;
+        }
+
+        float up = input.GetAxis(_scrollUp);
+        if (Mathf.Abs(up) > AXIS_DEADZONE)
+            return up;
+        float down = input.GetAxis(_scrollDown);
+        return Mathf.Abs(down) > AXIS_DEADZONE ? -Mathf.Abs(down) : 0;
+    }
+
+    /// <summary>Izquierda/derecha: cambiar de arma (solo desde el reclinatorio)</summary>
+    private void HandleWeaponSwitch()
+    {
+        if (_prieDieuWeapons.Count < 2)
+            return;
+
+        float axis = Input.GetAxis(AxisType.UIHorizontal);
+        int dir = axis > AXIS_DEADZONE ? 1 : axis < -AXIS_DEADZONE ? -1 : 0;
+
+        if (dir == 0)
+        {
+            _heldHorizontal = 0;
+            return;
+        }
+        if (dir == _heldHorizontal)
+        {
+            _repeatHorizontalLeft -= Time.unscaledDeltaTime;
+            if (_repeatHorizontalLeft > 0)
+                return;
+            _repeatHorizontalLeft = REPEAT_DELAY;
+        }
+        else
+        {
+            _heldHorizontal = dir;
+            _repeatHorizontalLeft = REPEAT_DELAY;
+        }
+
+        int count = _prieDieuWeapons.Count;
+        _prieDieuWeaponIdx = (_prieDieuWeaponIdx + dir + count) % count;
+        FillPrieDieuWeapon();
     }
 
     /// <summary>Apaga la navegacion propia de la ventana copiada (la manejamos nosotros)</summary>
@@ -367,12 +634,14 @@ internal class HeartsMenu
         }
     }
 
-    /// <summary>0 = se ve el inventario, 1 = se ve la ventana de corazones</summary>
+    /// <summary>0 = se ve la ventana de fondo (inventario o reclinatorio), 1 = se ve la ventana de corazones</summary>
     private void SetFade(float amount)
     {
         if (_windowCanvas != null)
             _windowCanvas.alpha = amount;
-        if (_inventoryCanvas != null)
-            _inventoryCanvas.alpha = 1 - amount;
+
+        var background = _fromPrieDieu ? _prieDieuCanvas : _inventoryCanvas;
+        if (background != null)
+            background.alpha = 1 - amount;
     }
 }

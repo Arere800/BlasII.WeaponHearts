@@ -3,6 +3,7 @@ using BlasII.ModdingAPI.Persistence;
 using BlasII.WeaponHearts.Data;
 using BlasII.WeaponHearts.Effects;
 using BlasII.WeaponHearts.UI;
+using BlasII.WeaponHearts.World;
 using System.Collections.Generic;
 
 namespace BlasII.WeaponHearts;
@@ -30,11 +31,13 @@ public class WeaponHearts : BlasIIMod, ISlotPersistentMod<HeartsSaveData>
         Menu.Update();
         HeartEffects.Update();
         DashMomentum.Update();
+        PrieDieuFigure.Update();
     }
 
     protected override void OnSceneLoaded(string sceneName)
     {
         Menu.OnSceneChanged();
+        PrieDieuFigure.OnSceneLoaded();
     }
 
     // ---------- Guardado con la partida ----------

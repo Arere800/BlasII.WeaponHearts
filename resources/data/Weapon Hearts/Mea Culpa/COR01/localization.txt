@@ -1,0 +1,8 @@
+lang: en
+name: Heart of Oils
+desc: Increases sword damage by 30%.\n<color=#e91a23>You take double damage</color>.
+
+lang: es
+name: Corazón de los Óleos
+desc: Aumenta en un 30% el daño de la espada.\n<color=#e91a23>Recibes el doble de daño</color>.
+

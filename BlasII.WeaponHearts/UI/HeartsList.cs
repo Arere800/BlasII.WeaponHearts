@@ -41,6 +41,13 @@ internal class HeartsList
     private readonly Sprite _radioSelectedChecked, _radioSelectedUnchecked;
     private readonly Color _colorNormal, _colorSelected;
 
+    // Desplazamiento de la descripcion larga (I/K)
+    private readonly RectTransform _scrollContent;
+    private readonly RectTransform _scrollViewport;
+    private readonly GameObject _scrollHint;
+    private float _scrollPos;
+    private const float SCROLL_SPEED = 500;
+
     private readonly List<GameObject> _rows = new();
     private List<HeartInfo> _items = new();
     private int _selected;
@@ -52,7 +59,19 @@ internal class HeartsList
     public HeartsList(Transform window)
     {
         _content = window.Find("LeftSide/Chalenges list/Content");
-        _description = window.Find("RightSide/Description")?.gameObject;
+        // Solo el texto: dentro de Description tambien estan los iconos de desplazamiento (no hay que cambiarles el texto)
+        _description = window.Find("RightSide/Description/viewport/Content/UI PixelText With Shadow")?.gameObject;
+        // El desplazamiento lo hacemos nosotros; el componente del juego se apaga para que no interfiera
+        var description = window.Find("RightSide/Description");
+        if (description != null)
+        {
+            var scrollable = UIHelper.Get<UIScrollableText>(description);
+            if (scrollable != null)
+                scrollable.enabled = false;
+            _scrollViewport = description.Find("viewport")?.TryCast<RectTransform>();
+            _scrollContent = description.Find("viewport/Content")?.TryCast<RectTransform>();
+            _scrollHint = description.Find("Scroll")?.gameObject;
+        }
         _header = window.Find("RightSide/Retribution/UI PixelText With Shadow Header")?.gameObject;
         _image = UIHelper.Get<Image>(window.Find("RightSide/Retribution/image"));
         _defaultSprite = _image != null ? _image.sprite : null;
@@ -116,9 +135,9 @@ internal class HeartsList
             if (hint != null)
                 hint.gameObject.SetActive(false);
 
-            UIHelper.SetText(row.transform.Find("element/Caption")?.gameObject, Loc.Get($"{items[i].Id}.name", string.IsNullOrEmpty(items[i].Name) ? items[i].Id : items[i].Name));
+            UIHelper.SetText(row.transform.Find("element/Caption")?.gameObject, items[i].DisplayName);
 
-            var icon = GetCustomIcon(items[i].Id);
+            var icon = GetCustomIcon(items[i]);
             var iconImage = UIHelper.Get<Image>(row.transform.Find("element/Imagen"));
             if (icon != null && iconImage != null)
                 iconImage.sprite = icon;
@@ -182,9 +201,11 @@ internal class HeartsList
                 caption.color = selected ? _colorSelected : _colorNormal;
         }
 
+        ResetScroll();
+
         var item = SelectedItem;
         bool selectedEquipped = item != null && item.Id == _equippedId;
-        UIHelper.SetText(_description, item != null ? Loc.Get($"{item.Id}.desc", item.Description) : string.Empty);
+        UIHelper.SetText(_description, item != null ? item.DisplayDescription : string.Empty);
         UIHelper.SetText(_header, selectedEquipped ? Loc.Get("menu.equipped", "EQUIPADO") : string.Empty);
 
         if (_image != null)
@@ -204,8 +225,65 @@ internal class HeartsList
             if (!custom)
                 _image.sprite = selectedEquipped ? GetEquippedSprite() ?? _defaultSprite : _defaultSprite;
 
-            ShowCustom(custom ? _frames[0] : null, custom ? GetFrameSprite(item.Id) : null);
+            ShowCustom(custom ? _frames[0] : null, custom ? GetFrameSprite(item) : null);
         }
+    }
+
+    // ---------- Desplazamiento de la descripcion ----------
+
+    private void ResetScroll()
+    {
+        _scrollPos = 0;
+        ApplyScroll();
+    }
+
+    /// <summary>Cuanto se puede bajar (0 si el texto cabe entero)</summary>
+    private float MaxScroll()
+    {
+        if (_scrollContent == null || _scrollViewport == null)
+            return 0;
+        return Mathf.Max(0, _scrollContent.rect.height - _scrollViewport.rect.height);
+    }
+
+    /// <summary>Mueve la descripcion (axis: +1 arriba, -1 abajo). Llamar cada frame con la ventana abierta</summary>
+    public void Scroll(float axis, float deltaTime)
+    {
+        if (_scrollContent == null)
+            return;
+
+        float max = MaxScroll();
+        float pos = Mathf.Clamp(_scrollPos - axis * SCROLL_SPEED * deltaTime, 0, max);
+        bool hintChanged = _scrollHint != null && _scrollHint.activeSelf != (max > 1);
+
+        // Solo se toca la interfaz si algo cambio (moverla cada frame obliga a redibujar)
+        if (pos == _scrollPos && !hintChanged)
+            return;
+
+        _scrollPos = pos;
+        ApplyScroll();
+    }
+
+    private void ApplyScroll()
+    {
+        if (_scrollContent != null)
+        {
+            var pos = _scrollContent.anchoredPosition;
+            _scrollContent.anchoredPosition = new Vector2(pos.x, Mathf.Round(_scrollPos));
+        }
+
+        // Los iconos de I/K y la barra solo se ven si el texto no cabe
+        if (_scrollHint != null)
+        {
+            bool show = MaxScroll() > 1;
+            if (_scrollHint.activeSelf != show)
+                _scrollHint.SetActive(show);
+        }
+    }
+
+    /// <summary>Muestra un aviso arriba de la imagen (se quita al moverse por la lista)</summary>
+    public void ShowNotice(string text)
+    {
+        UIHelper.SetText(_header, text);
     }
 
     /// <summary>Avanza la animacion de la imagen grande (llamar cada frame con la ventana abierta)</summary>
@@ -229,37 +307,46 @@ internal class HeartsList
     }
 
     /// <summary>
-    /// Imagen grande propia (opcional), en Modding\data\Weapon Hearts\images\:
-    /// ID.png para una imagen fija,
-    /// ID_sheet.png para una animacion en una sola hoja (cuadros de izquierda a derecha y de arriba a abajo),
-    /// o ID_0.png, ID_1.png, ID_2.png... para una animacion en archivos separados
+    /// Imagen grande propia (opcional), en la carpeta del objeto:
+    /// heart.png para una imagen fija,
+    /// heart_sheet.png para una animacion en una sola hoja (cuadros de izquierda a derecha y de arriba a abajo),
+    /// o heart_0.png, heart_1.png, heart_2.png... para una animacion en archivos separados
     /// </summary>
     private List<Sprite> GetCustomFrames(HeartInfo item)
     {
-        string id = item.Id;
-        if (_customFrames.TryGetValue(id, out var cached))
+        string folder = item.Folder;
+        if (_customFrames.TryGetValue(folder, out var cached))
             return cached;
 
         var frames = new List<Sprite>();
         var files = Main.WeaponHearts.FileHandler;
 
-        if (files.LoadDataAsSprite($"images/{id}.png", out Sprite single))
+        if (files.LoadDataAsSprite($"{folder}/heart.png", out Sprite single))
         {
             frames.Add(single);
         }
-        else if (files.LoadDataAsSprite($"images/{id}_sheet.png", out Sprite whole))
+        else if (files.LoadDataAsSprite($"{folder}/heart_sheet.png", out Sprite whole))
         {
             LoadSheet(item, whole, frames);
         }
         else
         {
-            for (int i = 0; i < 200 && files.LoadDataAsSprite($"images/{id}_{i}.png", out Sprite frame); i++)
+            for (int i = 0; i < 200 && files.LoadDataAsSprite($"{folder}/heart_{i}.png", out Sprite frame); i++)
                 frames.Add(frame);
         }
 
         var result = frames.Count > 0 ? frames : null;
-        _customFrames[id] = result;
+        _customFrames[folder] = result;
         return result;
+    }
+
+    /// <summary>Olvida las imagenes cargadas, para ver los cambios al volver a abrir la ventana</summary>
+    public void ClearCache()
+    {
+        _customFrames.Clear();
+        _customIcons.Clear();
+        _frameSprites.Clear();
+        _frames = null;
     }
 
     // ---------- Imagen propia con marco ----------
@@ -318,43 +405,43 @@ internal class HeartsList
         }
     }
 
-    /// <summary>Marco de fondo (opcional): images\ID_marco.png o, para todos, images\marco.png</summary>
-    private Sprite GetFrameSprite(string id)
+    /// <summary>Marco de fondo (opcional): marco.png en la carpeta del objeto o, para todos, en Modding\data\Weapon Hearts\</summary>
+    private Sprite GetFrameSprite(HeartInfo item)
     {
-        if (_frameSprites.TryGetValue(id, out var cached))
+        if (_frameSprites.TryGetValue(item.Folder, out var cached))
             return cached;
 
         var files = Main.WeaponHearts.FileHandler;
-        if (!files.LoadDataAsSprite($"images/{id}_marco.png", out Sprite frame))
+        if (!files.LoadDataAsSprite($"{item.Folder}/marco.png", out Sprite frame))
         {
             if (!_frameSprites.TryGetValue("", out frame))
             {
-                files.LoadDataAsSprite("images/marco.png", out frame);
+                files.LoadDataAsSprite("marco.png", out frame);
                 _frameSprites[""] = frame;
             }
         }
 
-        _frameSprites[id] = frame;
+        _frameSprites[item.Folder] = frame;
         return frame;
     }
 
     /// <summary>Corta la hoja de sprites en cuadros, revisando antes que las medidas cuadren</summary>
     private static void LoadSheet(HeartInfo item, Sprite whole, List<Sprite> frames)
     {
-        string file = $"{item.Id}_sheet.png";
+        string file = $"{item.Folder}/heart_sheet.png";
         int width = (int)whole.rect.width, height = (int)whole.rect.height;
         int frameWidth = item.FrameWidth, frameHeight = item.FrameHeight;
 
         if (frameWidth <= 0 || frameHeight <= 0 || width % frameWidth != 0 || height % frameHeight != 0)
         {
             ModLog.Error($"{file} mide {width}x{height}, que no se puede dividir en cuadros de {frameWidth}x{frameHeight}. " +
-                $"Revisa FrameWidth y FrameHeight de {item.Id} en hearts.json");
+                $"Revisa FrameWidth y FrameHeight en {item.Folder}/info.json");
             return;
         }
 
         try
         {
-            if (!Main.WeaponHearts.FileHandler.LoadDataAsFixedSpritesheet($"images/{file}", new Vector2(frameWidth, frameHeight), out Sprite[] sheet))
+            if (!Main.WeaponHearts.FileHandler.LoadDataAsFixedSpritesheet(file, new Vector2(frameWidth, frameHeight), out Sprite[] sheet))
                 return;
 
             int count = item.Frames > 0 ? Mathf.Min(item.Frames, sheet.Length) : sheet.Length;
@@ -367,14 +454,14 @@ internal class HeartsList
         }
     }
 
-    /// <summary>Icono propio de la lista (opcional): images\ID_icon.png</summary>
-    private Sprite GetCustomIcon(string id)
+    /// <summary>Icono propio de la lista (opcional): icon.png en la carpeta del objeto</summary>
+    private Sprite GetCustomIcon(HeartInfo item)
     {
-        if (_customIcons.TryGetValue(id, out var cached))
+        if (_customIcons.TryGetValue(item.Folder, out var cached))
             return cached;
 
-        Main.WeaponHearts.FileHandler.LoadDataAsSprite($"images/{id}_icon.png", out Sprite icon);
-        _customIcons[id] = icon;
+        Main.WeaponHearts.FileHandler.LoadDataAsSprite($"{item.Folder}/icon.png", out Sprite icon);
+        _customIcons[item.Folder] = icon;
         return icon;
     }
 

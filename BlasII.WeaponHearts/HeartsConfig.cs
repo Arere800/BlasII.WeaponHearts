@@ -13,4 +13,7 @@ public class HeartsConfig
 
     /// <summary>Distancia en pantalla desde el borde de abajo del recuadro (positivo = mas arriba)</summary>
     public float BottomMargin { get; set; } = 0;
+
+    /// <summary>Permite equipar desde el inventario en cualquier lugar (normalmente solo en un reclinatorio)</summary>
+    public bool EquipAnywhere { get; set; } = false;
 }

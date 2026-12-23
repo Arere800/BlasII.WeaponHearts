@@ -1,0 +1,8 @@
+lang: en
+name: Brilliant Heart of Dawn
+desc: Keeps the dodge speed while you keep moving afterwards.\n<color=#e91a23>You take double damage</color>.
+
+lang: es
+name: Brillante Corazón del Alba
+desc: Aumenta la velocidad después de la esquiva.\n<color=#e91a23>Recibes el doble de daño</color>.
+
