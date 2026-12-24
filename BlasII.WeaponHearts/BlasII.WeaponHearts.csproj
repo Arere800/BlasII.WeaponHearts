@@ -10,7 +10,7 @@
     <Authors>Arere800</Authors>
     <Company>Arere800</Company>
     <Description>Blasphemous 1 style hearts for every weapon</Description>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
 
     <RootNamespace>BlasII.WeaponHearts</RootNamespace>
     <TargetName>WeaponHearts</TargetName>
