@@ -21,6 +21,15 @@ internal static class MeaCulpaPact
 
     private const float SEARCH_INTERVAL = 1f;
 
+    /// <summary>
+    /// Durante el pacto, al terminar el parry el controlador del personaje lo sigue teniendo
+    /// en su lista de habilidades en curso (aunque el parry ya esta inactivo). Mientras siga ahi,
+    /// el personaje no puede girar, saltar, atacar ni hacer dash. Si pasa este tiempo asi, se saca de la lista
+    /// </summary>
+    private const float STUCK_TIME = 0.05f;
+    private static float _stuckTime;
+    private static ICharacterAbility _parryAbility;
+
     private static GameObject _player;
     private static float _searchLeft;
     private static MeaCulpaBerserkModeActivator _pact;
@@ -46,6 +55,7 @@ internal static class MeaCulpaPact
             _pact.berserkModeDuration = wanted;
 
         KeepParryEnabled();
+        UnstickParry();
     }
 
     /// <summary>Durante el pacto el juego apaga el parry: se vuelve a encender</summary>
@@ -55,6 +65,36 @@ internal static class MeaCulpaPact
             return;
         if (!_parry.isEnabled)
             _parry.EnableAbility(true);
+    }
+
+    /// <summary>Saca el parry de la lista de habilidades en curso si ya termino pero quedo ahi</summary>
+    private static void UnstickParry()
+    {
+        if (!ParryEnabled || _parry == null)
+        {
+            _stuckTime = 0;
+            return;
+        }
+
+        var controller = _parry.characterController2D;
+        if (controller == null || controller.executingAbilities == null)
+            return;
+
+        _parryAbility ??= _parry.Cast<ICharacterAbility>();
+        bool stuck = _parry.currentState.ToString() != "EXECUTING" && controller.executingAbilities.Contains(_parryAbility);
+        if (!stuck)
+        {
+            _stuckTime = 0;
+            return;
+        }
+
+        _stuckTime += Time.deltaTime;
+        if (_stuckTime < STUCK_TIME)
+            return;
+
+        controller.executingAbilities.Remove(_parryAbility);
+        controller.interrumpibleAbilities?.Remove(_parryAbility);
+        _stuckTime = 0;
     }
 
     /// <summary>Busca el pacto y el parry de Mea Culpa en el personaje (una vez por personaje)</summary>
@@ -77,6 +117,7 @@ internal static class MeaCulpaPact
         _player = player;
         _pact = null;
         _parry = null;
+        _parryAbility = null;
 
         foreach (var component in player.GetComponentsInChildren<Component>(true))
         {
@@ -103,29 +144,8 @@ internal static class MeaCulpaPact
         _parry != null && ability != null && ability.Pointer == _parry.Pointer;
 }
 
-// El pacto se ejecuta como una habilidad que dura todo el tiempo del pacto, y el juego no deja
-// que el parry se ejecute a la vez. Con el corazon equipado se permiten las dos juntas.
-
-[HarmonyPatch(typeof(MeaCulpaBerserkModeActivator), nameof(MeaCulpaBerserkModeActivator.CanBeExecutedConcurrentlyWith))]
-class Pact_Concurrent_Patch
-{
-    public static void Postfix(ICharacterAbility __0, ref bool __result)
-    {
-        if (MeaCulpaPact.ParryEnabled && MeaCulpaPact.IsParry(__0))
-            __result = true;
-    }
-}
-
-[HarmonyPatch(typeof(BladeParryAbility), nameof(BladeParryAbility.CanBeExecutedConcurrentlyWith))]
-class Parry_Concurrent_Patch
-{
-    public static void Postfix(BladeParryAbility __instance, ICharacterAbility __0, ref bool __result)
-    {
-        if (MeaCulpaPact.ParryEnabled && __instance.Pointer == (MeaCulpaPact.Parry?.Pointer ?? System.IntPtr.Zero)
-            && MeaCulpaPact.IsPact(__0))
-            __result = true;
-    }
-}
+// Nota: no se parchean CanBeExecutedConcurrentlyWith del pacto ni del parry.
+// Esos metodos reciben una interfaz (ICharacterAbility) y parchearlos hace que el juego se cierre.
 
 // Despues de que el pacto se actualiza (probablemente ahi apaga el parry) se vuelve a encender
 [HarmonyPatch(typeof(MeaCulpaBerserkModeActivator), nameof(MeaCulpaBerserkModeActivator.OnUpdate))]
