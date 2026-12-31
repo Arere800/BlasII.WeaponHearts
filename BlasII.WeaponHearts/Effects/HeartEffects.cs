@@ -104,6 +104,8 @@ internal static class HeartEffects
         RemoveAll(stats);
         PrayerDuration.ExtraTime = 0;
         DashMomentum.Enabled = false;
+        MeaCulpaPact.ParryEnabled = false;
+        MeaCulpaPact.Duration = 0;
 
         if (_appliedWeapon != null && _requested.TryGetValue(_appliedWeapon, out string id) && !string.IsNullOrEmpty(id))
             ApplyItem(stats, id);
@@ -164,6 +166,16 @@ internal static class HeartEffects
                 // Mantener la velocidad del dash despues de hacerlo
                 case "dashmomentum":
                     DashMomentum.Enabled = true;
+                    break;
+
+                // Parry permitido durante el Pacto Culposo de Mea Culpa
+                case "pactparry":
+                    MeaCulpaPact.ParryEnabled = true;
+                    break;
+
+                // Duracion del Pacto Culposo en segundos
+                case "pactduration":
+                    MeaCulpaPact.Duration = effect.Seconds;
                     break;
 
                 // Cualquier estadistica del juego por su nombre interno
