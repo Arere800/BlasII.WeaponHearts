@@ -64,12 +64,14 @@ internal class HeartInfo
 
     public string DisplayName => GetText("name") ?? Id;
     public string DisplayDescription => GetText("desc") ?? string.Empty;
+    /// <summary>Historia del objeto (linea "lore:" del localization.txt); null si no tiene</summary>
+    public string DisplayLore => GetText("lore");
 }
 
 /// <summary>Un efecto de effect.json. Que campos usa depende de Type</summary>
 internal class HeartEffect
 {
-    /// <summary>WeaponDamage, PrayerDamage, DamageTaken, FervourCost, PrayerDuration, DashMomentum o Stat</summary>
+    /// <summary>WeaponDamage, PrayerDamage, DamageTaken, FervourCost, PrayerDuration, DashMomentum, PactParry, PactDuration, PactDamageTaken, MotionInputs o Stat</summary>
     public string Type { get; set; } = string.Empty;
 
     /// <summary>Para WeaponDamage: arma afectada (vacio = la del objeto, "All" = todas)</summary>

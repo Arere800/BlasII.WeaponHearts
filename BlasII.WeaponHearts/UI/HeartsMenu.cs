@@ -40,6 +40,11 @@ internal class HeartsMenu
     private CanvasGroup _windowCanvas;
     private int _lastWeaponIdx = -99;
     private HeartsList _list;
+    private GameObject _loreButton;
+    private RectTransform _loreTemplate;
+    private const float LORE_GAP = 24;
+    private GameObject _loreLabel;
+    private string _loreText;
     private string _openWeaponId;
     private readonly Dictionary<string, string> _equipped = new();
 
@@ -148,6 +153,9 @@ internal class HeartsMenu
                     if (_fromPrieDieu)
                         HandleWeaponSwitch();
                     HandleListInput();
+                    if (Input.GetButtonDown(ButtonType.UITopRow2))
+                        _list.ToggleLore();
+                    UpdateLoreButton();
                     _list.Scroll(GetScrollAxis(), Time.unscaledDeltaTime);
                     _list.Animate(Time.unscaledDeltaTime);
                 }
@@ -387,10 +395,110 @@ internal class HeartsMenu
             apply.gameObject.SetActive(false);
 
         _list = new HeartsList(_window.transform);
+        CreateLoreButton();
 
         _windowCanvas = _window.GetComponent<CanvasGroup>();
         ModLog.Info(isTemplate ? "Ventana de corazones creada (desde la plantilla)" : "Ventana de corazones creada");
         return true;
+    }
+
+    /// <summary>
+    /// Boton "Lore" abajo, como en el inventario: se copia el boton "Volver" de la ventana
+    /// y se le pone la misma entrada que usa el inventario para la historia (UI TopRow 2, Shift)
+    /// </summary>
+    private void CreateLoreButton()
+    {
+        var buttons = _window.transform.Find("LeftSide/Buttons");
+        if (buttons == null)
+            return;
+
+        Transform template = null;
+        for (int i = 0; i < buttons.childCount; i++)
+        {
+            var child = buttons.GetChild(i);
+            if (child.name != "Apply" && child.GetComponent<UIButtonIcon>() != null)
+            {
+                template = child;
+                break;
+            }
+        }
+        if (template == null)
+        {
+            ModLog.Error("No se encontro un boton para copiar el de Lore");
+            return;
+        }
+
+        InputData loreInput = null;
+        foreach (var data in Resources.FindObjectsOfTypeAll<InputData>())
+        {
+            if (data.name == "UI TopRow 2")
+            {
+                loreInput = data;
+                break;
+            }
+        }
+
+        _loreTemplate = template.TryCast<RectTransform>();
+        _loreButton = Object.Instantiate(template.gameObject, buttons);
+        _loreButton.name = "LoreButton";
+        _loreButton.transform.SetSiblingIndex(0);
+
+        var icon = _loreButton.GetComponent<UIButtonIcon>();
+        if (icon != null && loreInput != null)
+            icon.input = loreInput;
+
+        _loreLabel = _loreButton.transform.Find("label")?.gameObject;
+        if (_loreLabel != null)
+            UIHelper.DisableLocalization(_loreLabel);
+        _loreText = null;
+        _loreButton.SetActive(false);
+    }
+
+    /// <summary>Solo se ve si el objeto tiene historia; el texto dice a que se cambia</summary>
+    private void UpdateLoreButton()
+    {
+        if (_loreButton == null)
+            return;
+
+        bool show = _list.HasLore;
+        if (_loreButton.activeSelf != show)
+            _loreButton.SetActive(show);
+        if (!show)
+            return;
+
+        string text = _list.ShowingLore ? Loc.Get("menu.description", "DESCRIPCION") : Loc.Get("menu.lore", "Lore");
+        if (text != _loreText)
+        {
+            _loreText = text;
+            UIHelper.SetText(_loreLabel, text);
+        }
+        PlaceLoreButton();
+    }
+
+    private static readonly Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<Vector3> _corners = new(4);
+
+    /// <summary>
+    /// Los botones de esta ventana no se acomodan solos: el de Lore se pone a la izquierda de "Volver".
+    /// Se revisa cada frame porque el ancho cambia con el texto (Lore / Descripcion)
+    /// </summary>
+    private void PlaceLoreButton()
+    {
+        var lore = _loreButton.transform.TryCast<RectTransform>();
+        if (lore == null || _loreTemplate == null)
+            return;
+        var parent = lore.parent;
+
+        _loreTemplate.GetWorldCorners(_corners);
+        float templateLeft = parent.InverseTransformPoint(_corners[0]).x;
+        lore.GetWorldCorners(_corners);
+        float loreRight = parent.InverseTransformPoint(_corners[2]).x;
+
+        float shift = Mathf.Round(templateLeft - LORE_GAP - loreRight);
+        if (Mathf.Abs(shift) >= 1)
+        {
+            var pos = lore.anchoredPosition;
+            lore.anchoredPosition = new Vector2(pos.x + shift, _loreTemplate.anchoredPosition.y);
+        }
     }
 
     /// <summary>Desde la pestaña de armas del inventario: solo consultar, del arma seleccionada</summary>

@@ -26,7 +26,7 @@ internal static class HeartEffects
     private static GameObject _statsOwner;
     private static StatsComponent _stats;
 
-    private static StatsComponent PlayerStats
+    public static StatsComponent PlayerStats
     {
         get
         {
@@ -106,6 +106,8 @@ internal static class HeartEffects
         DashMomentum.Enabled = false;
         MeaCulpaPact.ParryEnabled = false;
         MeaCulpaPact.Duration = 0;
+        MeaCulpaPact.DamageTaken = 0;
+        MotionInputs.Enabled = false;
 
         if (_appliedWeapon != null && _requested.TryGetValue(_appliedWeapon, out string id) && !string.IsNullOrEmpty(id))
             ApplyItem(stats, id);
@@ -171,6 +173,16 @@ internal static class HeartEffects
                 // Parry permitido durante el Pacto Culposo de Mea Culpa
                 case "pactparry":
                     MeaCulpaPact.ParryEnabled = true;
+                    break;
+
+                // +X% de daño recibido solo mientras dura el Pacto Culposo
+                case "pactdamagetaken":
+                    MeaCulpaPact.DamageTaken = percent;
+                    break;
+
+                // Finales de combo con movimientos de juego de pelea (Mea Culpa y Ruego al Alba)
+                case "motioninputs":
+                    MotionInputs.Enabled = true;
                     break;
 
                 // Duracion del Pacto Culposo en segundos

@@ -6,6 +6,8 @@ menu.title.Mea Culpa: HEARTS
 menu.title.Whip: CHAINS
 menu.equipped: EQUIPPED
 menu.prieDieuOnly: ONLY AT A PRIE DIEU
+menu.lore: Lore
+menu.description: Description
 
 lang: es
 menu.title.Censer: INCIENSOS
@@ -15,3 +17,5 @@ menu.title.Mea Culpa: CORAZONES
 menu.title.Whip: CADENAS
 menu.equipped: EQUIPADO
 menu.prieDieuOnly: SOLO EN UN RECLINATORIO
+menu.lore: Lore
+menu.description: Descripción

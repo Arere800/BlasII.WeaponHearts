@@ -32,6 +32,7 @@ public class WeaponHearts : BlasIIMod, ISlotPersistentMod<HeartsSaveData>
         HeartEffects.Update();
         DashMomentum.Update();
         MeaCulpaPact.Update();
+        MotionInputs.Update();
         PrieDieuFigure.Update();
     }
 

@@ -46,6 +46,9 @@ internal class HeartsList
     private readonly RectTransform _scrollViewport;
     private readonly GameObject _scrollHint;
     private float _scrollPos;
+    private readonly RectTransform _descriptionArea;
+    private readonly TMP_Text _descriptionText;
+    private const float FRAME_MARGIN = 12;
     private const float SCROLL_SPEED = 500;
 
     private readonly List<GameObject> _rows = new();
@@ -55,6 +58,31 @@ internal class HeartsList
 
     public int Count => _items.Count;
     public HeartInfo SelectedItem => _selected >= 0 && _selected < _items.Count ? _items[_selected] : null;
+
+    // Historia (lore): Shift cambia el panel entre la descripcion y la historia
+    private bool _showLore;
+    public bool HasLore => !string.IsNullOrWhiteSpace(SelectedItem?.DisplayLore);
+    public bool ShowingLore => _showLore && HasLore;
+
+    /// <summary>Cambia entre la descripcion y la historia del objeto seleccionado</summary>
+    public void ToggleLore()
+    {
+        if (!HasLore)
+            return;
+        _showLore = !_showLore;
+        ResetScroll();
+        UpdateDescription();
+    }
+
+    private void UpdateDescription()
+    {
+        var item = SelectedItem;
+        string text = item == null ? string.Empty : ShowingLore ? item.DisplayLore : item.DisplayDescription;
+        UIHelper.SetText(_description, text);
+        _descriptionText?.ForceMeshUpdate();
+        // El tamaño del texto cambia: se recalcula si hace falta la barra
+        ApplyScroll();
+    }
 
     public HeartsList(Transform window)
     {
@@ -71,6 +99,21 @@ internal class HeartsList
             _scrollViewport = description.Find("viewport")?.TryCast<RectTransform>();
             _scrollContent = description.Find("viewport/Content")?.TryCast<RectTransform>();
             _scrollHint = description.Find("Scroll")?.gameObject;
+            _descriptionArea = description.TryCast<RectTransform>();
+            // El texto esta dentro de la sombra: UI PixelText With Shadow/textUnder/text
+            var pixelText = description.Find("viewport/Content/UI PixelText With Shadow");
+            // (GetComponentInChildren<TMP_Text> falla con IL2CPP: se buscan los componentes uno por uno)
+            if (pixelText != null)
+            {
+                foreach (var component in pixelText.GetComponentsInChildren<Component>(true))
+                {
+                    _descriptionText = component != null ? component.TryCast<TMP_Text>() : null;
+                    if (_descriptionText != null)
+                        break;
+                }
+            }
+            if (_descriptionText == null)
+                ModLog.Error("No se encontro el texto de la descripcion para medirlo");
         }
         _header = window.Find("RightSide/Retribution/UI PixelText With Shadow Header")?.gameObject;
         _image = UIHelper.Get<Image>(window.Find("RightSide/Retribution/image"));
@@ -205,7 +248,7 @@ internal class HeartsList
 
         var item = SelectedItem;
         bool selectedEquipped = item != null && item.Id == _equippedId;
-        UIHelper.SetText(_description, item != null ? item.DisplayDescription : string.Empty);
+        UpdateDescription();
         UIHelper.SetText(_header, selectedEquipped ? Loc.Get("menu.equipped", "EQUIPADO") : string.Empty);
 
         if (_image != null)
@@ -227,6 +270,8 @@ internal class HeartsList
 
             ShowCustom(custom ? _frames[0] : null, custom ? GetFrameSprite(item) : null);
         }
+
+        FitDescriptionToFrame();
     }
 
     // ---------- Desplazamiento de la descripcion ----------
@@ -242,7 +287,48 @@ internal class HeartsList
     {
         if (_scrollContent == null || _scrollViewport == null)
             return 0;
-        return Mathf.Max(0, _scrollContent.rect.height - _scrollViewport.rect.height);
+        return Mathf.Max(0, TextHeight() - _scrollViewport.rect.height);
+    }
+
+    /// <summary>
+    /// Alto del texto en las medidas del recuadro. El contenedor del juego dice 0
+    /// (el texto esta escalado dentro), asi que se mide el texto mismo
+    /// </summary>
+    private float TextHeight()
+    {
+        if (_descriptionText == null)
+            return _scrollContent.rect.height;
+        float height = _descriptionText.textBounds.size.y;
+        if (height <= 0 || height > 100000 || string.IsNullOrEmpty(_descriptionText.text))
+            return 0;
+        float scale = _scrollViewport.lossyScale.y;
+        return scale > 0 ? height * _descriptionText.transform.lossyScale.y / scale : height;
+    }
+
+    /// <summary>
+    /// Si el marco es alto y sube hasta la descripcion, el recuadro del texto se acorta
+    /// para que el texto no lo tape (lo que no quepa se baja con I/K)
+    /// </summary>
+    private void FitDescriptionToFrame()
+    {
+        if (_scrollViewport == null || _descriptionArea == null)
+            return;
+
+        float bottom = 0;
+        if (_customFrame != null && _customFrame.gameObject.activeInHierarchy)
+        {
+            var corners = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<Vector3>(4);
+            _customFrame.rectTransform.GetWorldCorners(corners);
+            float frameTop = _descriptionArea.InverseTransformPoint(corners[1]).y;
+            float areaBottom = _descriptionArea.rect.yMin;
+            bottom = Mathf.Max(0, frameTop + FRAME_MARGIN - areaBottom);
+            bottom = Mathf.Min(bottom, _descriptionArea.rect.height * 0.75f);
+        }
+
+        var min = _scrollViewport.offsetMin;
+        if (!Mathf.Approximately(min.y, bottom))
+            _scrollViewport.offsetMin = new Vector2(min.x, bottom);
+        ApplyScroll();
     }
 
     /// <summary>Mueve la descripcion (axis: +1 arriba, -1 abajo). Llamar cada frame con la ventana abierta</summary>
