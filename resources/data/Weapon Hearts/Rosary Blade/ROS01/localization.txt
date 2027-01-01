@@ -1,0 +1,8 @@
+lang: en
+name: Rosary of the Covenant
+desc: Increases Ruego al Alba damage by 30%.\n<color=#e91a23>You take double damage</color>.
+
+lang: es
+name: Rosario del pacto
+desc: Aumenta en un 30% el daño de Ruego al Alba.\n<color=#e91a23>Recibes el doble de daño</color>.
+

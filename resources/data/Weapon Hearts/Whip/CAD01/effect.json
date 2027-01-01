@@ -1,0 +1,12 @@
+{
+  "Effects": [
+    {
+      "Type": "WeaponDamage",
+      "Percent": 30
+    },
+    {
+      "Type": "DamageTaken",
+      "Percent": 100
+    }
+  ]
+}

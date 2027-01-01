@@ -1,0 +1,8 @@
+lang: en
+name: Wolfrained Chain
+desc: Increases Embrujo damage by 30%.\n<color=#e91a23>You take double damage</color>.
+
+lang: es
+name: Cadena wolfranada
+desc: Aumenta en un 30% el daño de Embrujo.\n<color=#e91a23>Recibes el doble de daño</color>.
+

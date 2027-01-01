@@ -1,0 +1,7 @@
+{
+  "Effects": [
+    { "Type": "PactParry" },
+    { "Type": "PactDuration", "Seconds": 4 },
+    { "Type": "PactDamageTaken", "Percent": 300 }
+  ]
+}

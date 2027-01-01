@@ -1,8 +1,10 @@
 lang: en
 name: Brilliant Heart of Dawn
 desc: Keeps the dodge speed while you keep moving afterwards.\n<color=#e91a23>You take double damage</color>.
+lore:The mere thought of you exhausts my body, and the sight of you fills my eyes with tears. What is it that you stir within me, holy stranger? It is your sacrifice that guides all the love I bear for you.\nMy sin is to love—to love holiness, the sacred essence that resides in you and in all you represent, which is at once blessed and forbidden. This love weighs ever more heavily within me, demanding to break free from the cloister of my breast. I can no longer contain it, for it possesses a will of its own. Let my skin part. Let my golden passion emerge and place itself at your disposal.
 
 lang: es
 name: Brillante Corazón del Alba
 desc: Aumenta la velocidad después de la esquiva.\n<color=#e91a23>Recibes el doble de daño</color>.
+lore:Vuestro mero pensamiento me cansa el cuerpo, y vuestra visión llena mis ojos de lágrimas. ¿Qué provocas en mí, santo desconocido? Es vuestro sacrificio el que guía todo el amor que os profeso.\nMi pecado es el amar, el amar a la santidad, a lo sagrado que reside en vos y en lo que representáis, que es a si vez beato y prohibido. Este amor pesa más y más dentro de mí, y me pide salir del claustro de mi pecho. No puedo retenerlo más, pues tiene voluntad propia. Ábrase mi piel. Salga mi pasión de oro y póngase a vuestra disposición.
 

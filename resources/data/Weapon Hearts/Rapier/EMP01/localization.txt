@@ -1,0 +1,8 @@
+lang: en
+name: Silver Hilt
+desc: Increases Sarmiento & Centella damage by 30%.\n<color=#e91a23>You take double damage</color>.
+
+lang: es
+name: Empuñadura de Plata
+desc: Aumenta en un 30% el daño de Sarmiento y Centella.\n<color=#e91a23>Recibes el doble de daño</color>.
+

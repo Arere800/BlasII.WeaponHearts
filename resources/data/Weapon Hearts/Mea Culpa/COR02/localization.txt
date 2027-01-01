@@ -1,8 +1,11 @@
 lang: en
 name: Smoking Heart of Incense
 desc: Increases Prayer damage by 100% and adds 5 seconds to time-based Prayers.\n<color=#e91a23>Prayers cost twice as much</color>.
+lore: Works and Graces of the Sorrowful Miracle. First Verse \nThe great, withered tree—into which His Holiness had been transformed by the power and grace of the Miracle—caught fire during a night of violent storms. It burned for ninety days until it was consumed, leaving behind a massive mountain of ash that blanketed the cathedral’s great ambulatory tower, with the throne of His Holiness—now turned—resting at the very top. Everyone present—all those who arrived and attempted to climb to the summit—was swallowed by the ash. And the cathedral fell into silence.
+
 
 lang: es
 name: Humeante Corazón de Incienso
 desc: Aumenta en un 100% el daño de los Rezos y añade 5 segundos a los Rezos basados en tiempo.\n<color=#e91a23>Duplica el coste de los Rezos</color>.
+lore: Obras y Gracias del Milagro Doloroso. Versículo Primero\nEl gran árbol seco en el que Su Santidad fue convertido por obra y gracia del Milagro ardió en una noche de fuertes tormentas. Ardió por noventa días y se consumió dejando una enorme montaña de ceniza que cubrió la torre deambulatorio mayor de la catedral dejando el trono girado de Su Santidad en lo alto. Todos los presentes, todos los que llegaron y trataron de subir a la cumbre fueron tragados por la ceniza. Y la catedral quedó en silencio.
 

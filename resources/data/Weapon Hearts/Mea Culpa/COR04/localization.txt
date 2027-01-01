@@ -1,0 +1,9 @@
+lang: en
+name: Heart of the Blighted Protector
+desc: You can parry every attack during the Guilty Pact.\n<color=#e91a23>The Guilty Pact lasts 6 seconds instead of 10, and you take 50% more damage while it lasts</color>.
+lore: In lands across the seas, whispers tell of the penance of a paladin who would never allow his brethren to suffer the torment of the flesh. The scriptures recount that when the mountain fractured in its fury and a great crag descended to crush his brotherhood, the knight shoved them aside, offering his own chest as a shield.\nHe poured out the very last breath of his fervor to hold back the mass of stone, securing the salvation of his kin at the cost of his own ruin. Though the realm crowned him with laurels for such a pious deed, the Miracle exacted its tithe in silence: his spirit was left so barren and withered that the mere kiss of his beloved was enough to push him to the threshold of death.
+
+lang: es
+name: Corazón del Protector Yermado
+desc: Permite hacer parry a cualquier ataque durante el Pacto Culposo.\n<color=#e91a23>El Pacto Culposo dura 4 segundos en vez de 10 y mientras dura recibes un 300% más de daño</color>.
+lore: En tierras allende los mares, se susurra la penitencia de un paladín que jamás consintió que la carne de sus hermanos conociera el tormento. Cuentan las escrituras que, cuando la montaña se quebró en ira y un peñasco descendió para aplastar a su cofradía, el caballero los apartó de un empellón y ofreció su propio pecho como escudo.\nVació hasta el último hálito de su fervor para refrenar la mole de piedra, sellando la salvación de los suyos con su propio quebranto. Aunque el reino lo coronó en laureles por tan piadosa gesta, el Milagro cobró su diezmó en silencio: su temple quedó tan yermo y marchito que el mero ósculo de su amada bastó para empujarlo al umbral de la muerte.

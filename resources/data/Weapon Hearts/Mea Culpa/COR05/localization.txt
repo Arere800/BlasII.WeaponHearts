@@ -1,0 +1,7 @@
+lang: en
+name: Heart of the Duelist
+desc: The combo finishers come out with motions:\nQuarter circle forward + attack: downward finisher.\nForward, down, down-forward + attack: upward finisher.\nHalf circle forward + attack: four-hit finisher.\n<color=#e91a23>Inside the combo, the finishers also require the motion</color>.
+
+lang: es
+name: Corazón del Duelista
+desc: Los finales del combo salen con movimientos:\nMedia luna adelante + ataque: final hacia abajo.\nAdelante, abajo, abajo-adelante + ataque: final hacia arriba.\nMedio círculo adelante + ataque: final de cuatro golpes.\n<color=#e91a23>Dentro del combo, los finales también piden el movimiento</color>.

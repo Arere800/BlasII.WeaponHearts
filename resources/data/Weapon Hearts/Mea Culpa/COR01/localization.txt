@@ -1,8 +1,9 @@
 lang: en
 name: Heart of Oils
 desc: Increases Mea Culpa damage by 30%.\n<color=#e91a23>You take double damage</color>.
+lore:Father, as always happens after the procession, the cobblestones outside were covered in puddles of blood—blood from our penitents, who wound themselves severely with every painful step. While I was praying by the window, watching the night’s reflection in that sacred, reddish trail, I saw someone—a hooded figure—begin to collect some of that blood, storing it in a shiny metal container.\nThat person you speak of, my son, can be none other than the wandering Gypsy woman—the peddler they call Candelaria; some consider her a wise woman, others a witch.
 
 lang: es
 name: Corazón de los Óleos
 desc: Aumenta en un 30% el daño de Mea Culpa.\n<color=#e91a23>Recibes el doble de daño</color>.
-
+lore: Padre, como ocurre siempre, tras la procesión, el suelo adoquinado de ahí afuera estaba lleno de charcos de la sangre de nuestros penitentes que se hieren fuertemente a cada doloroso paso. Pues mientras rezaba en la ventana y observaba el reflejo nocturno en esa santa línea rojiza, vi que alguien, una figura encapuchada, empezaba a recoger parte de esa sangre guardándola en un recipiente de metal brillante.\n-Esa persona de la que hablas, hijo mío, no debe ser otra que la gitana errante, la vendedora a la que llaman Candelaria, para algunos sabia, para otros bruja.

@@ -1,0 +1,8 @@
+lang: en
+name: Copal Resin
+desc: Increases Veredicto damage by 30%.\n<color=#e91a23>You take double damage</color>.
+
+lang: es
+name: Resina de Copal
+desc: Aumenta en un 30% el daño de Veredicto.\n<color=#e91a23>Recibes el doble de daño</color>.
+
