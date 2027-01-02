@@ -1,8 +1,13 @@
 using BlasII.ModdingAPI;
+using BlasII.ModdingAPI.Files;
 using Il2CppLightbug.Kinematic2D.Core;
 using Il2CppLightbug.Kinematic2D.Implementation;
 using Il2CppTGK.Game;
+using Il2CppTGK.Game.Components;
+using Il2CppTGK.Game.Components.Attack;
+using Newtonsoft.Json;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 namespace BlasII.WeaponHearts.Effects;
@@ -10,28 +15,64 @@ namespace BlasII.WeaponHearts.Effects;
 /// <summary>
 /// RootsWave (Mea Culpa): en vez de entrar al Pacto Culposo, el penitente clava raices en el suelo
 /// y sale una hilera de erupciones de raices hacia donde mira, hasta una pared o un borde.
-/// Las raices son las de las ejecuciones (se copian del objeto de ejecucion de un enemigo),
-/// con sus propias cajas de golpe. El penitente se queda quieto hasta que termina la hilera.
+///
+/// Todo es del mod, asi funciona en cualquier sala:
+/// - Dibujo: Modding\data\Weapon Hearts\_Roots\roots_sheet.png (+ info.json)
+/// - Golpe: una copia de una caja de golpe de Mea Culpa, puesta dentro de las armas del penitente
+///   (ahi el juego la reconoce como un ataque del jugador) y movida a donde sale cada raiz.
+/// El penitente se queda quieto hasta que termina la hilera.
 /// </summary>
 internal static class RootsWave
 {
     public static bool Enabled;
 
-    private const string ROOTS_CONTROLLER = "ENXX - Generic Execution Animator Controller";
-    private const string ROOTS_STATE = "Execution";
+    /// <summary>PRUEBAS: la barra del pacto se llena sola al terminar cada uso</summary>
+    public static bool FastFill;
+
+    private const string FOLDER = "_Roots";
+    private const float PIXELS_PER_UNIT = 32;
+    private const string WEAPON_PATH = "TPO/graphic/weapon/meaculpa_attacks(Clone)";
+    // Caja de golpe que se copia: el final de 4 golpes de Mea Culpa (o, si no esta, el segundo golpe)
+    private static readonly string[] HIT_SOURCES = { "m01/stand_sword_attack_Finisher", "m01/stand_sword_attack_2" };
 
     private const float FIRST_DISTANCE = 2.5f;  // primera erupcion, delante del penitente
-    private const float STEP = 2.5f;            // distancia entre erupciones
+    private const float STEP = 1.5f;            // distancia entre erupciones
     private const float INTERVAL = 0.2f;        // tiempo entre erupciones
     private const int MAX_ERUPTIONS = 16;
-    private const float ROOTS_LIFE = 2.1f;      // lo que dura la animacion de las raices
     private const float END_DELAY = 0.3f;       // quieto un poco despues de la ultima
     private const float MAX_STEP_HEIGHT = 1.0f; // mas desnivel que esto = pared o escalon
+    // Cuadros de la animacion en los que las raices golpean (cuando estan fuera)
+    private const int HIT_FIRST_FRAME = 2;
+    private const int HIT_LAST_FRAME = 8;
 
-    private static GameObject _template;
+    // El pacto se deja terminar su animacion de activacion antes de cortarlo
+    // (si se corta al instante, sus efectos de inicio llegan despues del final y se quedan puestos)
+    private const float PACT_CUT_DELAY = 0.6f;
+
+    private class RootsInfo
+    {
+        public float Fps { get; set; } = 16;
+        public int FrameWidth { get; set; } = 180;
+        public int FrameHeight { get; set; } = 180;
+        public int GroundOffset { get; set; } = 8;
+    }
+
+    private static List<Sprite> _frames;
+    private static RootsInfo _info;
+    private static bool _loaded;
+
+    private class Eruption
+    {
+        public GameObject Obj;
+        public SpriteRenderer Renderer;
+        public GameObject Hit;
+        public float Time;
+        public int Frame = -1;
+    }
+    private static readonly List<Eruption> _alive = new();
+
     private static bool _wasPact;
-
-    // Hilera en curso
+    private static float _cutLeft = -1;
     private static bool _running;
     private static float _timer;
     private static int _count;
@@ -39,10 +80,12 @@ internal static class RootsWave
     private static Vector2 _next;
     private static bool _finished;
     private static float _endTimer;
-    private static readonly List<(GameObject obj, float time)> _alive = new();
 
     private static CharacterMotor2D _motor;
     private static int _playerId;
+    private static bool _needFill = true;
+    private static bool _loggedOwner;
+    private static MeaCulpaBerserkModeFiller _filler;
 
     public static void Update()
     {
@@ -51,16 +94,69 @@ internal static class RootsWave
         var pact = MeaCulpaPact.Pact;
         bool pactActive = MeaCulpaPact.PactActive;
 
-        // El pacto acaba de empezar: se cambia por la hilera de raices
-        if (Enabled && pactActive && !_wasPact && !_running)
-        {
-            if (TryStart())
-                pact.berserkModeTimeleft = 0.01f; // el pacto termina enseguida (la barra ya se gasto)
-        }
+        // El pacto acaba de empezar: despues de su animacion de activacion se cambia por la hilera de raices
+        if (Enabled && pactActive && !_wasPact && !_running && _cutLeft < 0 && LoadFrames())
+            _cutLeft = PACT_CUT_DELAY;
+
+        if (_wasPact && !pactActive)
+            _needFill = true;
         _wasPact = pactActive;
+
+        if (_cutLeft >= 0)
+        {
+            _cutLeft -= Time.deltaTime;
+            HoldPlayer();
+            if (_cutLeft < 0 && pact != null && TryStart())
+                pact.berserkModeTimeleft = 0.01f; // el pacto termina (la barra ya se gasto)
+        }
+
+        if (FastFill && _needFill && !pactActive && !_running && _cutLeft < 0)
+            FillBar();
 
         if (_running)
             Tick();
+    }
+
+    // ---------- Dibujos ----------
+
+    private static bool LoadFrames()
+    {
+        if (_loaded)
+            return _frames != null && _frames.Count > 0;
+        _loaded = true;
+
+        _info = new RootsInfo();
+        string folder = Path.Combine(Main.WeaponHearts.FileHandler.ModdingFolder, "data", Main.WeaponHearts.Name, FOLDER);
+        string infoPath = Path.Combine(folder, "info.json");
+        if (File.Exists(infoPath))
+        {
+            try { JsonConvert.PopulateObject(File.ReadAllText(infoPath), _info); }
+            catch (System.Exception e) { ModLog.Error($"Error leyendo {FOLDER}/info.json: {e.Message}"); }
+        }
+
+        var options = new SpriteImportOptions
+        {
+            PixelsPerUnit = (int)PIXELS_PER_UNIT,
+            Pivot = new Vector2(0.5f, _info.FrameHeight > 0 ? (float)_info.GroundOffset / _info.FrameHeight : 0),
+        };
+
+        string file = $"{FOLDER}/roots_sheet.png";
+        try
+        {
+            if (Main.WeaponHearts.FileHandler.LoadDataAsFixedSpritesheet(file, new Vector2(_info.FrameWidth, _info.FrameHeight), out Sprite[] sheet, options))
+                _frames = new List<Sprite>(sheet);
+        }
+        catch (System.Exception e)
+        {
+            ModLog.Error($"No se pudo cortar {file}: {e.Message}");
+        }
+
+        if (_frames == null || _frames.Count == 0)
+        {
+            ModLog.Error($"Raices: falta {file}; se usa el pacto normal");
+            return false;
+        }
+        return true;
     }
 
     // ---------- Inicio ----------
@@ -70,12 +166,6 @@ internal static class RootsWave
         var player = CoreCache.PlayerSpawn?.PlayerInstance;
         if (player == null)
             return false;
-
-        if (!EnsureTemplate())
-        {
-            ModLog.Info("Raices: no hay ningun enemigo ejecutable en la sala del que copiar las raices; se usa el pacto normal");
-            return false;
-        }
 
         var tpo = player.transform.Find("TPO");
         _facing = tpo != null && tpo.lossyScale.x < 0 ? -1 : 1;
@@ -88,31 +178,6 @@ internal static class RootsWave
         _running = true;
         SetPlayerLocked(true);
         return true;
-    }
-
-    /// <summary>Guarda una copia de las raices de un enemigo (para poder usarla despues en otras salas)</summary>
-    private static bool EnsureTemplate()
-    {
-        if (_template != null)
-            return true;
-
-        foreach (var animator in Resources.FindObjectsOfTypeAll<Animator>())
-        {
-            var controller = animator.runtimeAnimatorController;
-            if (controller == null || controller.name != ROOTS_CONTROLLER)
-                continue;
-            // Solo objetos de la escena (no los prefabs sueltos)
-            if (string.IsNullOrEmpty(animator.gameObject.scene.name))
-                continue;
-
-            _template = Object.Instantiate(animator.gameObject);
-            _template.name = "WH_RootsTemplate";
-            _template.SetActive(false);
-            Object.DontDestroyOnLoad(_template);
-            ModLog.Info("Raices: copiadas de " + animator.transform.root.name);
-            return true;
-        }
-        return false;
     }
 
     // ---------- Hilera ----------
@@ -147,33 +212,120 @@ internal static class RootsWave
 
     private static void Spawn(Vector2 position)
     {
-        if (_template == null)
+        var obj = new GameObject("WH_Roots");
+        obj.transform.position = new Vector3(position.x, position.y, 0);
+        obj.transform.localScale = new Vector3(_facing, 1, 1);
+
+        var renderer = obj.AddComponent<SpriteRenderer>();
+        renderer.sortingLayerName = "Before Player";
+        renderer.sprite = _frames[0];
+
+        _alive.Add(new Eruption
         {
-            _finished = true;
-            return;
+            Obj = obj,
+            Renderer = renderer,
+            Hit = CreateHit(position),
+            Time = Time.time,
+        });
+    }
+
+    /// <summary>
+    /// Copia una caja de golpe de Mea Culpa DENTRO de las armas del penitente (para que cuente como su ataque)
+    /// y la pone donde sale la raiz. El penitente esta quieto, asi que no se mueve mientras dura.
+    /// </summary>
+    private static GameObject CreateHit(Vector2 position)
+    {
+        var player = CoreCache.PlayerSpawn?.PlayerInstance;
+        var weapon = player != null ? player.transform.Find(WEAPON_PATH) : null;
+        Transform source = null;
+        if (weapon != null)
+        {
+            foreach (string path in HIT_SOURCES)
+            {
+                source = weapon.Find(path);
+                if (source != null)
+                    break;
+            }
+        }
+        if (source == null)
+        {
+            ModLog.Error("Raices: no se encontro la caja de golpe de Mea Culpa");
+            return null;
         }
 
-        var roots = Object.Instantiate(_template);
-        roots.name = "WH_Roots";
-        roots.transform.position = new Vector3(position.x, position.y, 0);
-        var scale = roots.transform.localScale;
-        roots.transform.localScale = new Vector3(Mathf.Abs(scale.x) * _facing, scale.y, scale.z);
-        roots.SetActive(true);
-        roots.GetComponent<Animator>()?.Play(ROOTS_STATE, 0, 0f);
-        _alive.Add((roots, Time.time));
+        var hit = Object.Instantiate(source.gameObject, weapon);
+        hit.name = "WH_RootsHit";
+        hit.transform.position = new Vector3(position.x, position.y, 0);
+
+        // El ataque necesita saber de quien es (el juego se lo pone a sus ataques al empezar; a la copia no)
+        var sourceInfo = source.GetComponent<AttackInfoComponent>();
+        var info = hit.GetComponent<AttackInfoComponent>();
+        if (sourceInfo != null && info != null)
+        {
+            info.SetOwner(sourceInfo.owner);
+            info.ClearHits();
+            if (!_loggedOwner)
+            {
+                _loggedOwner = true;
+                ModLog.Info("Raices: golpe de " + (sourceInfo.owner != null ? sourceInfo.owner.ToString() : "nadie"));
+            }
+        }
+        else
+        {
+            ModLog.Error("Raices: la caja de golpe no tiene AttackInfoComponent");
+        }
+
+        hit.SetActive(false);
+        return hit;
     }
 
     private static void UpdateAlive()
     {
+        if (_alive.Count == 0)
+            return;
+        float fps = _info != null && _info.Fps > 0 ? _info.Fps : 16;
+
         for (int i = _alive.Count - 1; i >= 0; i--)
         {
-            var (obj, time) = _alive[i];
-            if (obj == null || Time.time - time >= ROOTS_LIFE)
+            var e = _alive[i];
+            int frame = e.Obj == null ? int.MaxValue : Mathf.FloorToInt((Time.time - e.Time) * fps);
+            if (frame >= _frames.Count)
             {
-                if (obj != null)
-                    Object.Destroy(obj);
+                if (e.Obj != null)
+                    Object.Destroy(e.Obj);
+                if (e.Hit != null)
+                    Object.Destroy(e.Hit);
                 _alive.RemoveAt(i);
+                continue;
             }
+            if (frame == e.Frame)
+                continue;
+
+            e.Frame = frame;
+            e.Renderer.sprite = _frames[frame];
+
+            // Las raices golpean solo mientras estan fuera
+            if (e.Hit != null)
+            {
+                bool hitting = frame >= HIT_FIRST_FRAME && frame <= HIT_LAST_FRAME;
+                if (e.Hit.activeSelf != hitting)
+                {
+                    e.Hit.SetActive(hitting);
+                    if (hitting)
+                        ActivateChildren(e.Hit.transform);
+                }
+            }
+        }
+    }
+
+    /// <summary>Las partes de la caja de golpe vienen apagadas (el ataque las enciende con la animacion)</summary>
+    private static void ActivateChildren(Transform root)
+    {
+        for (int i = 0; i < root.childCount; i++)
+        {
+            var child = root.GetChild(i);
+            child.gameObject.SetActive(true);
+            ActivateChildren(child);
         }
     }
 
@@ -213,6 +365,31 @@ internal static class RootsWave
         return name == "#Main Player" || name == "Enemies" || name.StartsWith("EN") || name.StartsWith("WH_");
     }
 
+    // ---------- Barra (pruebas) ----------
+
+    private static void FillBar()
+    {
+        var player = CoreCache.PlayerSpawn?.PlayerInstance;
+        if (player == null)
+            return;
+        if (_filler == null)
+        {
+            var stuff = player.transform.Find(WEAPON_PATH + "/abilities/berserkModeStuff");
+            _filler = stuff != null ? stuff.GetComponent<MeaCulpaBerserkModeFiller>() : null;
+            if (_filler == null)
+                return;
+        }
+        // Justo al cargar la sala el llenador aun no esta listo y falla: se reintenta en el siguiente frame
+        try
+        {
+            _filler.ForceFill();
+            _needFill = false;
+        }
+        catch
+        {
+        }
+    }
+
     // ---------- Penitente quieto ----------
 
     private static void SetPlayerLocked(bool locked)
@@ -241,17 +418,22 @@ internal static class RootsWave
         SetPlayerLocked(false);
     }
 
-    /// <summary>Al cambiar de sala: se corta la hilera (la copia guardada se mantiene)</summary>
+    /// <summary>Al cambiar de sala: se corta la hilera</summary>
     public static void OnSceneLoaded()
     {
-        foreach (var (obj, _) in _alive)
+        foreach (var e in _alive)
         {
-            if (obj != null)
-                Object.Destroy(obj);
+            if (e.Obj != null)
+                Object.Destroy(e.Obj);
+            if (e.Hit != null)
+                Object.Destroy(e.Hit);
         }
         _alive.Clear();
         if (_running)
             Stop();
         _wasPact = false;
+        _cutLeft = -1;
+        _filler = null;
+        _needFill = true;
     }
 }

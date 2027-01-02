@@ -45,7 +45,6 @@ internal static class MeaCulpaPact
 
     public static MeaCulpaBerserkModeActivator Pact => _pact;
     public static BladeParryAbility Parry => _parry;
-    public static MeaCulpaBerserkModeActivator Pact => _pact;
 
     /// <summary>True mientras el pacto esta activo</summary>
     public static bool PactActive => _pact != null && _pact.currentState.ToString() == "EXECUTING";
