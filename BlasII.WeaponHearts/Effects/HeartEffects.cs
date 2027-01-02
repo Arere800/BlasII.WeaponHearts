@@ -108,6 +108,7 @@ internal static class HeartEffects
         MeaCulpaPact.Duration = 0;
         MeaCulpaPact.DamageTaken = 0;
         MotionInputs.Enabled = false;
+        RootsWave.Enabled = false;
 
         if (_appliedWeapon != null && _requested.TryGetValue(_appliedWeapon, out string id) && !string.IsNullOrEmpty(id))
             ApplyItem(stats, id);
@@ -178,6 +179,11 @@ internal static class HeartEffects
                 // +X% de daño recibido solo mientras dura el Pacto Culposo
                 case "pactdamagetaken":
                     MeaCulpaPact.DamageTaken = percent;
+                    break;
+
+                // Mea Culpa: el Pacto Culposo se cambia por una hilera de raices
+                case "rootswave":
+                    RootsWave.Enabled = true;
                     break;
 
                 // Finales de combo con movimientos de juego de pelea (Mea Culpa y Ruego al Alba)

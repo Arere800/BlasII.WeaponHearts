@@ -33,6 +33,7 @@ public class WeaponHearts : BlasIIMod, ISlotPersistentMod<HeartsSaveData>
         DashMomentum.Update();
         MeaCulpaPact.Update();
         MotionInputs.Update();
+        RootsWave.Update();
         PrieDieuFigure.Update();
     }
 
@@ -40,6 +41,7 @@ public class WeaponHearts : BlasIIMod, ISlotPersistentMod<HeartsSaveData>
     {
         Menu.OnSceneChanged();
         PrieDieuFigure.OnSceneLoaded();
+        RootsWave.OnSceneLoaded();
     }
 
     // ---------- Guardado con la partida ----------
