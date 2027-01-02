@@ -40,7 +40,10 @@ internal static class RootsWave
     private const float INTERVAL = 0.2f;        // tiempo entre erupciones
     private const int MAX_ERUPTIONS = 16;
     private const float END_DELAY = 0.3f;       // quieto un poco despues de la ultima
-    private const float MAX_STEP_HEIGHT = 1.0f; // mas desnivel que esto = pared o escalon
+    private const float MAX_STEP_HEIGHT = 1.5f; // mas desnivel que esto = pared o escalon (deja pasar rampas)
+    // Seguro: nunca se deja al penitente bloqueado mas que esto (en tiempo real, aunque el juego se pause o muera)
+    private const float MAX_LOCK_TIME = 7f;
+    private static float _lockStart;
     // Cuadros de la animacion en los que las raices golpean (cuando estan fuera)
     private const int HIT_FIRST_FRAME = 2;
     private const int HIT_LAST_FRAME = 8;
@@ -90,6 +93,7 @@ internal static class RootsWave
     public static void Update()
     {
         UpdateAlive();
+        KneelAnimation.Update();
 
         var pact = MeaCulpaPact.Pact;
         bool pactActive = MeaCulpaPact.PactActive;
@@ -104,14 +108,19 @@ internal static class RootsWave
 
         if (_cutLeft >= 0)
         {
-            _cutLeft -= Time.deltaTime;
+            _cutLeft -= Time.unscaledDeltaTime;
             HoldPlayer();
-            if (_cutLeft < 0 && pact != null && TryStart())
-                pact.berserkModeTimeleft = 0.01f; // el pacto termina (la barra ya se gasto)
+            if (_cutLeft < 0 && pact != null)
+                TryStart();
         }
 
         if (FastFill && _needFill && !pactActive && !_running && _cutLeft < 0)
             FillBar();
+
+        // El pacto sigue activo mientras salen las raices (asi cuentan los efectos "durante el pacto",
+        // como PactDamageTaken) y termina junto con el ataque
+        if (_running && pact != null && pactActive && pact.berserkModeTimeleft < 1f)
+            pact.berserkModeTimeleft = 1f;
 
         if (_running)
             Tick();
@@ -176,7 +185,10 @@ internal static class RootsWave
         _finished = false;
         _endTimer = 0;
         _running = true;
+        _lockStart = Time.unscaledTime;
         SetPlayerLocked(true);
+        if (KneelAnimation.Start())
+            _timer = KneelAnimation.DOWN_TIME; // la primera raiz sale cuando ya esta arrodillado
         return true;
     }
 
@@ -184,13 +196,27 @@ internal static class RootsWave
 
     private static void Tick()
     {
+        // Si el juego se detiene (muerte, pausa) el tiempo normal no avanza: se suelta al penitente igual
+        if (Time.unscaledTime - _lockStart > MAX_LOCK_TIME)
+        {
+            Stop();
+            return;
+        }
+
         HoldPlayer();
 
         if (_finished)
         {
-            _endTimer += Time.deltaTime;
-            if (_endTimer >= END_DELAY)
-                Stop();
+            // Cuando termina de salir la ultima raiz, se levanta; se suelta al terminar de levantarse
+            bool rootsOut = _alive.Count > 0;
+            if (!rootsOut && _endTimer == 0)
+                KneelAnimation.GetUp();
+            if (!rootsOut)
+            {
+                _endTimer += Time.deltaTime;
+                if (_endTimer >= Mathf.Max(END_DELAY, KneelAnimation.Found ? KneelAnimation.UP_TIME : 0))
+                    Stop();
+            }
             return;
         }
 
@@ -201,6 +227,8 @@ internal static class RootsWave
 
         if (_count >= MAX_ERUPTIONS || !FindGround(_next, out float groundY))
         {
+            if (_count == 0)
+                LogGround(_next);
             _finished = true;
             return;
         }
@@ -345,9 +373,21 @@ internal static class RootsWave
             var collider = hit.collider;
             if (collider == null || collider.isTrigger || IsCharacter(collider.transform))
                 continue;
+
+            // Solo cuenta el escenario (suelo y paredes); los objetos interactuables, escaleras, etc. no
+            string layer = LayerMask.LayerToName(collider.gameObject.layer);
+            bool oneWay = layer.Contains("One Way");
+            if (!oneWay && !layer.Contains("Obstacle"))
+                continue;
+
             // El rayo empezo dentro de algo solido: hay una pared
+            // (en las plataformas de un solo sentido se puede estar dentro: se ignora)
             if (hit.distance <= 0.001f)
+            {
+                if (oneWay)
+                    continue;
                 return false;
+            }
             if (hit.distance < best)
             {
                 best = hit.distance;
@@ -362,7 +402,23 @@ internal static class RootsWave
     {
         var root = transform.root;
         string name = root.name;
-        return name == "#Main Player" || name == "Enemies" || name.StartsWith("EN") || name.StartsWith("WH_");
+        return name == "#Main Player" || name == "Enemies" || name.StartsWith("WH_");
+    }
+
+    /// <summary>Para ajustar: que encontro el rayo cuando la primera raiz no sale</summary>
+    private static void LogGround(Vector2 point)
+    {
+        var start = new Vector2(point.x, point.y + MAX_STEP_HEIGHT);
+        var hits = Physics2D.RaycastAll(start, Vector2.down, MAX_STEP_HEIGHT * 2);
+        var text = new System.Text.StringBuilder($"Raices: no salio la primera raiz en {point}. Rayo:");
+        foreach (var hit in hits)
+        {
+            var c = hit.collider;
+            if (c == null)
+                continue;
+            text.Append($" [{c.transform.root.name}/{c.name} capa={LayerMask.LayerToName(c.gameObject.layer)} trigger={c.isTrigger} dist={hit.distance:0.00}]");
+        }
+        ModLog.Info(text.ToString());
     }
 
     // ---------- Barra (pruebas) ----------
@@ -415,7 +471,14 @@ internal static class RootsWave
     private static void Stop()
     {
         _running = false;
+        if (KneelAnimation.Busy)
+            KneelAnimation.GetUp();
         SetPlayerLocked(false);
+
+        // Termina el pacto junto con el ataque
+        var pact = MeaCulpaPact.Pact;
+        if (pact != null && MeaCulpaPact.PactActive)
+            pact.berserkModeTimeleft = 0.01f;
     }
 
     /// <summary>Al cambiar de sala: se corta la hilera</summary>
@@ -431,6 +494,7 @@ internal static class RootsWave
         _alive.Clear();
         if (_running)
             Stop();
+        KneelAnimation.Cancel();
         _wasPact = false;
         _cutLeft = -1;
         _filler = null;
